@@ -1,0 +1,9 @@
+package com.nonya.invoice.mapper;
+
+import com.nonya.invoice.dto.ContractDto;
+import com.nonya.invoice.entity.Contract;
+import org.mapstruct.Mapper;
+
+@Mapper
+public interface ContractMapper extends EntityMapper<ContractDto, Contract> {
+}

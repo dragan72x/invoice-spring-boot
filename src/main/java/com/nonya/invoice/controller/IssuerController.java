@@ -11,16 +11,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RequestMapping("/issuer")
+@RequestMapping("/issuers")
 @RestController
 @Slf4j
 @Api("issuer")
 public class IssuerController {
+
     @Autowired
     IssuerService issuerService;
-    @GetMapping("/all")
-    public List<IssuerDto> getSlash() {
-        return issuerService.getIssuers();
-    }
 
+    @GetMapping("")
+    public List<IssuerDto> getSlash() {
+        return issuerService.getAll();
+    }
 }

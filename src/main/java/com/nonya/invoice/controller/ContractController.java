@@ -1,33 +1,27 @@
 package com.nonya.invoice.controller;
 
-import com.nonya.invoice.repository.ContractRepository;
+import com.nonya.invoice.dto.ContractDto;
+import com.nonya.invoice.service.ContractService;
+import io.swagger.annotations.Api;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController()
-@RequestMapping("customer")
+@RequestMapping("contracts")
+@Slf4j
+@Api("Contract")
+
 public class ContractController {
     @Autowired
-    ContractRepository contractRepository;
+    ContractService service;
 
-
-//    @GetMapping()
-//    public ArrayList<Contract> get() {
-////        Contract contracts  = (ArrayList<Contract>)contractRepository.findAll();
-//        return (ArrayList<Contract>)contractRepository.findAll();
-////        Optional<User> user = userService.getById(id);
-////        if (user.isPresent()) {
-////            return new ResponseEntity<>(user.get(), HttpStatus.OK);
-////        } else {
-////            throw new RecordNotFoundException();
-////        }
-//    }
-//
-//    @Autowired
-//    CustomerService customerService;
-//    @GetMapping("/all")
-//    public List<CustomerDto> getSlash() {
-//        return customerService.getCustomers();
-//    }
+    @GetMapping("")
+    public List<ContractDto> get() {
+        return service.getAll();
+    }
 }

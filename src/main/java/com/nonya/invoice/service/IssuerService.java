@@ -19,13 +19,9 @@ import java.util.List;
 public class IssuerService {
     @Autowired
     IssuerRepository repository;
-    public List<IssuerDto> getIssuers() {
+    public List<IssuerDto> getAll() {
         ArrayList<Issuer> issuers =  (ArrayList<Issuer>) repository.findAll();
-//        List<ContractDto> dtos = contracts.stream().map(customer -> modelMapper.map(customer, ContractDto.class)).collect(Collectors.toList());
-//        return dtos;
         IssuerMapper mapper = Mappers.getMapper(IssuerMapper.class);
-//        List<IssuerDto> ldebug = mapper.toDto(issuers);
         return mapper.toDto(issuers);
-//        return mapper.toDto(issuers);
     }
 }
