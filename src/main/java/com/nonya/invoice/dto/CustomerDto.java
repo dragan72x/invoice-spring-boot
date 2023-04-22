@@ -1,8 +1,17 @@
 package com.nonya.invoice.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.sql.Date;
 
-public class Customer {
+@NoArgsConstructor
+@AllArgsConstructor
+@Setter
+@Getter
+public class CustomerDto {
         private static final long serialVersionUID = 1L;
 
         private Long id;
@@ -26,5 +35,4 @@ public class Customer {
         private Boolean defaultField;
 
         private Date created;
-
 }
