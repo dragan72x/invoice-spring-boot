@@ -32,7 +32,7 @@ public class Invoice implements Serializable {
     @Column(name = "created", nullable = false)
     private Date created;
 
-    @Column(name = "dueDate")
-    private Date dueDate;
+    @Column(name = "due")
+    private Date due;
 
 }

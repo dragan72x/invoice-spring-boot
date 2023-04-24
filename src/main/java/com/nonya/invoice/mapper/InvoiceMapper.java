@@ -1,0 +1,10 @@
+package com.nonya.invoice.mapper;
+
+import com.nonya.invoice.dto.InvoiceDto;
+import com.nonya.invoice.entity.Invoice;
+import org.mapstruct.Mapper;
+
+//@Mapper(componentModel = "spring")
+@Mapper
+public interface InvoiceMapper extends EntityMapper<InvoiceDto, Invoice> {
+}
