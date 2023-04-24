@@ -1,6 +1,6 @@
-package com.nonya.invoice.repository;
+package com.nonya.invoice.dao.repository;
 
-import com.nonya.invoice.entity.Invoice;
+import com.nonya.invoice.dao.entity.Invoice;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 

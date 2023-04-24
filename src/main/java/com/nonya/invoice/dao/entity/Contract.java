@@ -1,4 +1,4 @@
-package com.nonya.invoice.entity;
+package com.nonya.invoice.dao.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -13,8 +13,8 @@ import java.sql.Date;
 
 @Data
 @Entity
-@Table(name = "invoice")
-public class Invoice implements Serializable {
+@Table(name = "contract")
+public class Contract implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -23,8 +23,11 @@ public class Invoice implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "issuer")
-    private Long issuer;
+    @Column(name = "rate")
+    private Long rate;
+
+    @Column(name = "is_default")
+    private Boolean defaultField;
 
     @Column(name = "customer")
     private Long customer;
@@ -32,7 +35,7 @@ public class Invoice implements Serializable {
     @Column(name = "created", nullable = false)
     private Date created;
 
-    @Column(name = "due")
-    private Date due;
+    @Column(name = "valid_from", nullable = false)
+    private Date validFrom;
 
 }

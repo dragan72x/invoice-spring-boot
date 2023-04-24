@@ -1,4 +1,4 @@
-package com.nonya.invoice.entity;
+package com.nonya.invoice.dao.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,12 +9,11 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 import java.io.Serializable;
-import java.sql.Date;
 
 @Data
 @Entity
-@Table(name = "contract")
-public class Contract implements Serializable {
+@Table(name = "invoice_item")
+public class InvoiceItem implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -23,19 +22,15 @@ public class Contract implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "description")
+    private String description;
+
+    @Column(name = "quantity")
+    private String quantity;
+
     @Column(name = "rate")
-    private Long rate;
+    private String rate;
 
-    @Column(name = "is_default")
-    private Boolean defaultField;
-
-    @Column(name = "customer")
-    private Long customer;
-
-    @Column(name = "created", nullable = false)
-    private Date created;
-
-    @Column(name = "valid_from", nullable = false)
-    private Date validFrom;
-
+    @Column(name = "invoice")
+    private Long invoice;
 }

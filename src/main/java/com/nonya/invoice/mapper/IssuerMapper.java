@@ -1,7 +1,7 @@
 package com.nonya.invoice.mapper;
 
 import com.nonya.invoice.dto.IssuerDto;
-import com.nonya.invoice.entity.Issuer;
+import com.nonya.invoice.dao.entity.Issuer;
 import org.mapstruct.Mapper;
 
 //@Mapper(componentModel = "spring")

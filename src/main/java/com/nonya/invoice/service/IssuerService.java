@@ -1,9 +1,9 @@
 package com.nonya.invoice.service;
 
 import com.nonya.invoice.dto.IssuerDto;
-import com.nonya.invoice.entity.Issuer;
+import com.nonya.invoice.dao.entity.Issuer;
 import com.nonya.invoice.mapper.IssuerMapper;
-import com.nonya.invoice.repository.IssuerRepository;
+import com.nonya.invoice.dao.repository.IssuerRepository;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.mapstruct.factory.Mappers;
