@@ -18,4 +18,5 @@ public class InvoiceDto implements Serializable {
     private Long customer;
     private Date created;
     private Date due;
+    private Date executed;
 }

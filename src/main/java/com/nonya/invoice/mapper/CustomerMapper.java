@@ -1,7 +1,7 @@
 package com.nonya.invoice.mapper;
 
-import com.nonya.invoice.dto.CustomerDto;
 import com.nonya.invoice.dao.entity.Customer;
+import com.nonya.invoice.dto.CustomerDto;
 import org.mapstruct.Mapper;
 
 @Mapper

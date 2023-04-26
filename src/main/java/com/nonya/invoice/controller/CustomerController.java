@@ -17,12 +17,14 @@ import java.util.List;
 @Api("customer")
 
 public class CustomerController {
-
     @Autowired
     CustomerService customerService;
-
     @GetMapping("")
-    public List<CustomerDto> getSlash() {
-        return customerService.get();
+    public List<CustomerDto> getAll() {
+        return customerService.getAll();
+    }
+    @GetMapping("/current")
+    public CustomerDto getCurrent() {
+        return customerService.getCurrent();
     }
 }

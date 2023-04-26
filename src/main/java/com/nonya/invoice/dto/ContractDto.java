@@ -12,16 +12,12 @@ import java.sql.Date;
 @Setter
 @Getter
 public class ContractDto {
-
     private Long id;
-
     private Long rate;
-
     private Boolean defaultField;
-
     private Long customer;
-
     private Date created;
-
     private Date validFrom;
+    private Date completed;
+    private String payment_term;
 }

@@ -6,13 +6,22 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.io.Serializable;
 import java.sql.Date;
 
-@Data
 @Entity
+@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+
 @Table(name = "contract")
 public class Contract implements Serializable {
 
@@ -38,4 +47,10 @@ public class Contract implements Serializable {
     @Column(name = "valid_from", nullable = false)
     private Date validFrom;
 
+    @Column(name = "completed", nullable = false)
+    private Date completed;
+
+    @Column(name = "payment_term")
+    private String payment_term;
 }
+

@@ -1,9 +1,9 @@
 package com.nonya.invoice.service;
 
-import com.nonya.invoice.dto.ContractDto;
 import com.nonya.invoice.dao.entity.Contract;
-import com.nonya.invoice.mapper.ContractMapper;
 import com.nonya.invoice.dao.repository.ContractRepository;
+import com.nonya.invoice.dto.ContractDto;
+import com.nonya.invoice.mapper.ContractMapper;
 import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
