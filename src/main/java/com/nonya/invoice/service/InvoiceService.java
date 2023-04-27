@@ -1,8 +1,15 @@
 package com.nonya.invoice.service;
 
 import com.nonya.invoice.dao.entity.Invoice;
+import com.nonya.invoice.dao.entity.InvoiceItem;
+import com.nonya.invoice.dao.repository.CustomerRepository;
+import com.nonya.invoice.dao.repository.InvoiceItemRepository;
 import com.nonya.invoice.dao.repository.InvoiceRepository;
+import com.nonya.invoice.dao.repository.IssuerRepository;
 import com.nonya.invoice.dto.InvoiceDto;
+import com.nonya.invoice.dto.InvoiceItemDTO;
+import com.nonya.invoice.dto.InvoiceRequestDto;
+import com.nonya.invoice.mapper.InvoiceItemMapper;
 import com.nonya.invoice.mapper.InvoiceMapper;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
@@ -18,15 +25,48 @@ import java.util.List;
 @Transactional
 public class InvoiceService {
     @Autowired
-    InvoiceRepository repository;
+    InvoiceRepository invoiceRepository;
+
+    @Autowired
+    CustomerRepository customerRepository;
+
+    @Autowired
+    IssuerRepository issuerRepository;
+
+    @Autowired
+    InvoiceItemRepository invoiceItemRepository;
+
     public List<InvoiceDto> getAll() {
-        ArrayList<Invoice> invoices =  (ArrayList<Invoice>) repository.findAll();
+        ArrayList<Invoice> invoices = (ArrayList<Invoice>) invoiceRepository.findAll();
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
         return mapper.toDto(invoices);
     }
+
     public InvoiceDto getLatest() {
-        Invoice invoices =  (Invoice) repository.findTopByOrderByIdDesc();
+        Invoice invoices = (Invoice) invoiceRepository.findTopByOrderByIdDesc();
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
         return mapper.toDto(invoices);
     }
+
+    //todo use builder
+    public void saveInvoice(InvoiceRequestDto invoiceRequestDto) {
+        InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
+
+        InvoiceDto invoiceDto = new InvoiceDto();
+        invoiceDto.setCustomer(invoiceRequestDto.getCustomerDto().getId());
+        invoiceDto.setIssuer(invoiceRequestDto.getIssuerDto().getId());
+        invoiceDto.setDue(invoiceRequestDto.getDue());
+        invoiceDto.setExecuted(invoiceRequestDto.getExecuted());
+
+        Invoice entity = mapper.toEntity(invoiceDto);
+        Invoice ent = invoiceRepository.save(entity);
+
+
+        InvoiceItemMapper itemMapper = Mappers.getMapper(InvoiceItemMapper.class);
+        for (InvoiceItemDTO d : invoiceRequestDto.getInvoiceItems()) {
+            InvoiceItem e = itemMapper.toEntity(d);
+            invoiceItemRepository.save(e);
+        }
+    }
+
 }
