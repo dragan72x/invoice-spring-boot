@@ -6,6 +6,7 @@ import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,6 +24,11 @@ public class ContractController {
     public List<ContractDto> get() {
         return service.getAll();
     }
+    @GetMapping("/{id}")
+    public ContractDto getById(@PathVariable("id") Long id) {
+        return service.getById(id);
+    }
+
     @GetMapping("latest")
     public List<ContractDto> getLatest() {
         return service.getAll();

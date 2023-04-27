@@ -4,12 +4,14 @@ import com.nonya.invoice.dao.entity.Contract;
 import com.nonya.invoice.dao.repository.ContractRepository;
 import com.nonya.invoice.dto.ContractDto;
 import com.nonya.invoice.mapper.ContractMapper;
+import com.nonya.invoice.mapper.IssuerMapper;
 import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ContractService {
@@ -17,8 +19,17 @@ public class ContractService {
     ContractRepository repository;
 
     public List<ContractDto> getAll() {
-        ArrayList<Contract> issuers =  (ArrayList<Contract>) repository.findAll();
+        ArrayList<Contract> contracts =  (ArrayList<Contract>) repository.findAll();
         ContractMapper mapper = Mappers.getMapper(ContractMapper.class);
-        return mapper.toDto(issuers);
+        return mapper.toDto(contracts);
+    }
+
+    public ContractDto getById(long id) {
+        Optional<Contract> op =  repository.findById(id);
+        if (op.isPresent()) {
+            ContractMapper mapper = Mappers.getMapper(ContractMapper.class);
+            return mapper.toDto(op.get());
+        }
+        return null;
     }
 }

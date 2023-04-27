@@ -7,6 +7,7 @@ import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,16 +20,19 @@ import java.util.List;
 @RestController
 @Slf4j
 @Api("invoices")
+@CrossOrigin
 public class InvoiceController {
 
     @Autowired
     InvoiceService invoiceService;
 
     @GetMapping()
+    @CrossOrigin
     public List<InvoiceDto> getAll() {
         return invoiceService.getAll();
     }
     @GetMapping("latest")
+    @CrossOrigin
     public InvoiceDto getLatest() {
         return invoiceService.getLatest();
     }
