@@ -30,6 +30,6 @@ public class InvoiceRequestDto {
     @JsonProperty("issuer")
     private IssuerDto issuerDto;
 
-    @JsonProperty("productLines")
+    @JsonProperty("InvoiceItems")
     private InvoiceItemDTO invoiceItems [];
 }

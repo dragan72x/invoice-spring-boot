@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.Map;
 
 @RequestMapping("/invoices")
 @RestController
@@ -26,7 +25,7 @@ public class InvoiceController {
     InvoiceService invoiceService;
 
     @GetMapping()
-    public List<InvoiceDto> getSlash() {
+    public List<InvoiceDto> getAll() {
         return invoiceService.getAll();
     }
     @GetMapping("latest")
