@@ -49,6 +49,7 @@ public class InvoiceService {
     }
 
     //todo use builder
+    @Transactional
     public void saveInvoice(InvoiceRequestDto invoiceRequestDto) {
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
 
@@ -57,7 +58,7 @@ public class InvoiceService {
         invoiceDto.setIssuer(invoiceRequestDto.getIssuerDto().getId());
         invoiceDto.setDue(invoiceRequestDto.getDue());
         invoiceDto.setExecuted(invoiceRequestDto.getExecuted());
-
+        invoiceDto.setCreated(invoiceRequestDto.getCreated());
         Invoice entity = mapper.toEntity(invoiceDto);
         Invoice ent = invoiceRepository.save(entity);
 
@@ -65,6 +66,7 @@ public class InvoiceService {
         InvoiceItemMapper itemMapper = Mappers.getMapper(InvoiceItemMapper.class);
         for (InvoiceItemDTO d : invoiceRequestDto.getInvoiceItems()) {
             InvoiceItem e = itemMapper.toEntity(d);
+            e.setInvoice(ent.getId());
             invoiceItemRepository.save(e);
         }
     }
