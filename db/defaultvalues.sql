@@ -1,0 +1,25 @@
+-- insert dfault values
+insert into public.issuer (companyname, vatnumber, name, companyaddress, companyaddress2, companycountry, email,
+                           phone, web, bankgiro, swish, clearingnummer, kontonummer, reference, is_active)
+values ('Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','24535 Staffanstorp','Sweden','dragan@nonyatech.com','+46(0)706643942','www.nonyatech.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Dragan Jonikic',true);
+
+
+insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
+values ('Bosch', 'Cheles väg 34','', 24500, 'lund','Skåne','Sverige','Bosch Svensson', false );
+
+insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
+values ('Trafikvverket', 'Trafikvägen 34','', 34700, 'Vesterås','Vesterås','Sverige','Traffe Bengtsson', false );
+
+insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
+values ('Handels Banken', 'Handelsvvägen 34','', 45200, 'Malmö','Malmö','Sverige','Handle Sigvardsson', true );
+
+
+insert into contract (rate, is_default, customer,  valid_from)
+values (800, true, 1, '2023-05-01');
+insert into contract (rate, is_default, customer,  valid_from)
+values (850, true, 2, '2023-05-01');
+insert into contract (rate, is_default, customer,  valid_from)
+values (800, true, 3, '2023-05-01');
+
+insert into invoice (issuer, customer, due)
+values (1, 1, '2023-05-31');
