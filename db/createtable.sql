@@ -63,7 +63,10 @@ create table invoice
         references customer,
     created  date default CURRENT_DATE not null,
     due      date,
-    executed date
+    executed date,
+    subtotal numeric,
+    vat      numeric,
+    total    numeric
 );
 
 -- auto-generated definition

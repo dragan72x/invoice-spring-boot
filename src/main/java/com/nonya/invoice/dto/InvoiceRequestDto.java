@@ -30,6 +30,19 @@ public class InvoiceRequestDto {
     @JsonProperty("issuer")
     private IssuerDto issuerDto;
 
-    @JsonProperty("InvoiceItems")
+    @JsonProperty("invoiceItems")
     private InvoiceItemDTO invoiceItems [];
+
+    @JsonProperty("subtotal")
+    private float subtotal;
+
+    @JsonProperty("vat")
+    private float vat;
+
+    @JsonProperty("total")
+    private float total;
+
+//    "vat":31200
+//            "subtotal":124800
+//            "total":156000
 }

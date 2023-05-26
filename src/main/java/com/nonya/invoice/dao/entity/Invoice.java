@@ -37,4 +37,6 @@ public class Invoice implements Serializable {
 
     @Column(name = "executed")
     private Date executed;
+
+
 }
