@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.sql.Date;
 
 //import java.util.Date;
@@ -34,13 +35,13 @@ public class InvoiceRequestDto {
     private InvoiceItemDTO invoiceItems [];
 
     @JsonProperty("subtotal")
-    private float subtotal;
+    private BigDecimal subtotal;
 
     @JsonProperty("vat")
-    private float vat;
+    private BigDecimal vat;
 
     @JsonProperty("total")
-    private float total;
+    private BigDecimal total;
 
 //    "vat":31200
 //            "subtotal":124800

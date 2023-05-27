@@ -64,9 +64,9 @@ create table invoice
     created  date default CURRENT_DATE not null,
     due      date,
     executed date,
-    subtotal numeric,
-    vat      numeric,
-    total    numeric
+    subtotal decimal,
+    vat      decimal,
+    total    decimal
 );
 
 -- auto-generated definition

@@ -9,6 +9,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.sql.Date;
 
 @Data
@@ -38,5 +39,13 @@ public class Invoice implements Serializable {
     @Column(name = "executed")
     private Date executed;
 
+    @Column(name = "subtotal")
+    private BigDecimal subtotal;
+
+    @Column(name = "vat")
+    private BigDecimal vat;
+
+    @Column(name = "total")
+    private BigDecimal total;
 
 }

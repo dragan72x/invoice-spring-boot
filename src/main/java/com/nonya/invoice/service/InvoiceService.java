@@ -59,9 +59,12 @@ public class InvoiceService {
         invoiceDto.setDue(invoiceRequestDto.getDue());
         invoiceDto.setExecuted(invoiceRequestDto.getExecuted());
         invoiceDto.setCreated(invoiceRequestDto.getCreated());
+        invoiceDto.setSubtotal(invoiceRequestDto.getSubtotal());
+        //todo: verify that the calculation are correct done. By calculating your self
+        invoiceDto.setVat(invoiceRequestDto.getVat());
+        invoiceDto.setTotal(invoiceRequestDto.getTotal());
         Invoice entity = mapper.toEntity(invoiceDto);
         Invoice ent = invoiceRepository.save(entity);
-
 
         InvoiceItemMapper itemMapper = Mappers.getMapper(InvoiceItemMapper.class);
         for (InvoiceItemDTO d : invoiceRequestDto.getInvoiceItems()) {
