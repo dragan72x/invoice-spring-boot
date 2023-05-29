@@ -1,3 +1,9 @@
+# Logging
+Logback is default logging for Springboot. To configure it we created the file
+resources/logback-spring.xml
+where we configured logging for two profiles, dev and production
+
+
 
 
 
