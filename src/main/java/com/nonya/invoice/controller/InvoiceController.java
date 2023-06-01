@@ -3,7 +3,6 @@ package com.nonya.invoice.controller;
 import com.nonya.invoice.dto.InvoiceDto;
 import com.nonya.invoice.dto.InvoiceRequestDto;
 import com.nonya.invoice.service.InvoiceService;
-import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -19,7 +18,6 @@ import java.util.List;
 @RequestMapping("/invoices")
 @RestController
 @Slf4j
-@Api("invoices")
 @CrossOrigin
 public class InvoiceController {
 
