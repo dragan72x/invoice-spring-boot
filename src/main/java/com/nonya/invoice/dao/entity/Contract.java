@@ -41,13 +41,13 @@ public class Contract implements Serializable {
     @Column(name = "customer")
     private Long customer;
 
-    @Column(name = "created", nullable = false)
+    @Column(name = "created")
     private Date created;
 
-    @Column(name = "valid_from", nullable = false)
+    @Column(name = "valid_from")
     private Date validFrom;
 
-    @Column(name = "completed", nullable = false)
+    @Column(name = "completed")
     private Date completed;
 
     @Column(name = "payment_term")
