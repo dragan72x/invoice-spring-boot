@@ -63,7 +63,6 @@ public class InvoiceController {
         return invoiceService.getLatest();
     }
 
-
     @PostMapping(
         consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE}
     )
