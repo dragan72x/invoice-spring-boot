@@ -30,7 +30,7 @@ public class Invoice implements Serializable {
     @Column(name = "customer")
     private Long customer;
 
-    @Column(name = "created", nullable = false)
+    @Column(name = "created")
     private Date created;
 
     @Column(name = "due")

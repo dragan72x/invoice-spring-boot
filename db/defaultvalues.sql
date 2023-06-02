@@ -23,3 +23,7 @@ values (800, true, 3, '2023-05-01');
 
 insert into invoice (issuer, customer, due)
 values (1, 1, '2023-05-31');
+
+INSERT INTO public.invoice(
+    issuer, customer, subtotal, vat, total)
+VALUES (1, 1, 554000, 23, 1503399);

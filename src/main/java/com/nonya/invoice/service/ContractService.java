@@ -31,4 +31,13 @@ public class ContractService {
         }
         return null;
     }
+
+    public ContractDto getLatest(long id) {
+        Optional<Contract> op =  repository.findById(id);
+        if (op.isPresent()) {
+            ContractMapper mapper = Mappers.getMapper(ContractMapper.class);
+            return mapper.toDto(op.get());
+        }
+        return null;
+    }
 }
