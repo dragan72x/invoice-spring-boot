@@ -9,6 +9,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 @Data
 @Entity
@@ -22,6 +23,9 @@ public class InvoiceItem implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "invoice")
+    private Long invoice;
+
     @Column(name = "description")
     private String description;
 
@@ -31,8 +35,8 @@ public class InvoiceItem implements Serializable {
     @Column(name = "rate")
     private String rate;
 
-    @Column(name = "invoice")
-    private Long invoice;
+    @Column(name = "total")
+    private BigDecimal total;
 
 
 }

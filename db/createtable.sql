@@ -1,8 +1,7 @@
 -- Create tables
 create table customer
 (
-    id         bigserial
-        primary key,
+    id         bigserial    primary key,
     name       varchar(255),
     address    varchar(255),
     address2   varchar(255),
@@ -17,8 +16,7 @@ create table customer
 
 create table issuer
 (
-    id              bigserial
-        primary key,
+    id              bigserial     primary key,
     companyname     varchar(255),
     vatnumber       varchar(255),
     name            varchar(255),
@@ -34,18 +32,15 @@ create table issuer
     kontonummer     varchar(255),
     reference       varchar(255),
     is_active       boolean,
-    created    date default CURRENT_DATE not null
+    created         date         default CURRENT_DATE not null
 );
 
 create table contract
 (
-    id           bigserial
-        primary key,
+    id           bigserial primary key,
     rate         bigint,
     is_default   boolean,
-    customer     bigint
-        constraint customer
-            references customer,
+    customer     bigint references customer,
     created      date default CURRENT_DATE not null,
     valid_from   date                      not null,
     completed    date,
@@ -55,12 +50,10 @@ create table contract
 
 create table invoice
 (
-    id       bigserial
-        primary key,
-    issuer   bigint
-        references issuer,
-    customer bigint
-        references customer,
+    id       bigserial primary key,
+    nbr      bigint not null,
+    issuer   bigint references issuer,
+    customer bigint references customer,
     created  date default CURRENT_DATE not null,
     due      date,
     executed date,
@@ -72,11 +65,10 @@ create table invoice
 -- auto-generated definition
 create table invoice_item
 (
-    id          bigserial
-        primary key,
+    id          bigserial primary key,
+    invoice     bigint references invoice,
     description varchar(255),
-    quantity    varchar(255),
-    rate        varchar(255),
-    invoice     bigint
-        references invoice
+    quantity    int,
+    rate        decimal,
+    total       decimal
 );

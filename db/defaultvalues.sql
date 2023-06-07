@@ -21,9 +21,13 @@ values (850, true, 2, '2023-05-01');
 insert into contract (rate, is_default, customer,  valid_from)
 values (800, true, 3, '2023-05-01');
 
-insert into invoice (issuer, customer, due)
-values (1, 1, '2023-05-31');
+-- insert into invoice (nbr, issuer, customer, due)
+-- values (78, 1, '2023-05-31');
 
-INSERT INTO public.invoice(
-    issuer, customer, subtotal, vat, total)
-VALUES (1, 1, 554000, 23, 1503399);
+INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
+VALUES (79, 1, 1, 174400, 43600, 218000);
+
+INSERT INTO invoice_item(invoice,description, quantity, rate, total)
+VALUES (1, 'IT Konsult', 160, 900, 144000);
+INSERT INTO invoice_item(invoice, description, quantity, rate, total)
+VALUES (1, 'Coaching', 16, 1900, 30400);

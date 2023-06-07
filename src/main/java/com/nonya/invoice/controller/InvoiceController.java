@@ -57,11 +57,11 @@ public class InvoiceController {
         }
     }
 
-    @GetMapping("latest")
-    @CrossOrigin
-    public InvoiceDto getLatest() {
-        return invoiceService.getLatest();
-    }
+//    @GetMapping("latest")
+//    @CrossOrigin
+//    public InvoiceDto getLatest() {
+//        return invoiceService.getLatest();
+//    }
 
     @PostMapping(
         consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE}
