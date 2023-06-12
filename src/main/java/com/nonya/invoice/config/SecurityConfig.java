@@ -1,16 +1,26 @@
 package com.nonya.invoice.config;
 
+import com.nimbusds.jose.shaded.gson.internal.LinkedTreeMap;
 import com.nonya.invoice.security.JwtAuthConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.convert.converter.Converter;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
-import static org.springframework.security.config.Customizer.withDefaults;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Configuration
 @EnableWebSecurity
@@ -46,19 +56,64 @@ public class SecurityConfig {
 //    }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests()
-            .requestMatchers(HttpMethod.GET, "/actuator/**").permitAll()
-//                .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").permitAll()
-//                .requestMatchers("/courses/**").permitAll()
-//            .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole(TEACHER, STUDENT)
-            .requestMatchers("/courses", "/courses/**").hasAnyRole(TEACHER, STUDENT)
-            .requestMatchers(HttpMethod.POST, "/courses", "/courses/**").hasRole(TEACHER)
-            .anyRequest().authenticated();
-        http.oauth2ResourceServer()
-            .jwt().jwtAuthenticationConverter(jwtAuthConverter);
-        http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        http.cors().and().csrf().disable();
+    public JwtAuthenticationConverter jwtAuthenticationConverterForKeycloak() {
+        Converter<Jwt, Collection<GrantedAuthority>> jwtGrantedAuthoritiesConverter = jwt -> {
+            Map<String, Object> resourceAccess = jwt.getClaim("resource_access");
+            Object client = resourceAccess.get("course-management");
+            LinkedTreeMap<String, List<String>> clientRoleMap = (LinkedTreeMap<String, List<String>>) client;
+            List<String> clientRoles = new ArrayList<>(clientRoleMap.get("roles"));
+            return clientRoles.stream()
+                .map(SimpleGrantedAuthority::new)
+                .collect(Collectors.toList());
+        };
+        JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
+        jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(jwtGrantedAuthoritiesConverter);
+        return jwtAuthenticationConverter;
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+//            .securityMatcher("/**")
+//            .securityMatchers((matchers) -> matchers
+//                .requestMatchers(antMatcher("/**"))
+//            )
+//            .csrf((csrf) -> csrf
+//                .ignoringRequestMatchers("/no-csrf")
+//            )
+//            .cors().and().csrf().disable()
+            .authorizeHttpRequests(authorize -> authorize
+//                WORKING
+//                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").permitAll()
+//                  END
+                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole("student")
+//                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyAuthority("student", "SCOPE_student" )
+//                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyAuthority("student", "SCOPE_student" )
+
+//                .requestMatchers("/courses/**").hasRole("student")
+//                .requestMatchers("/courses/**").hasRole(STUDENT)
+//                    .requestMatchers("/courses/**").permitAll()
+//                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole(TEACHER, STUDENT)
+//                    .requestMatchers("/courses/**").hasAnyAuthority("SCOPE_student")
+//                    .requestMatchers("/courses**", "/courses/**").hasAnyRole(TEACHER, STUDENT)
+//                    .requestMatchers(antMatcher("/courses/**")).hasRole("student")
+//                    .requestMatchers("/courses/**").hasAnyRole(TEACHER, STUDENT)
+                    .anyRequest().authenticated()
+            )
+            .oauth2ResourceServer((oauth2) -> oauth2
+                .jwt(Customizer.withDefaults())
+            );
+//              WORKS TO KEEP FOR FUTURE REFERENCES
+//            .oauth2ResourceServer(oauth2 -> oauth2
+//                .jwt(jwt -> jwt
+////                        .decoder(jwtAuthConverter);
+//                    .jwkSetUri(jwks_uri)
+////                    .jwtAuthenticationConverter(jwtAuthenticationConverterForKeycloak())
+////                    .jwtAuthenticationConverter(jwtAuthenticationConverter)
+////                    .jwtAuthenticationConverter(jwtAuthenticationConverter())
+////                    .jwtAuthenticationConverter(OAuth2ResourceServerConfigurer::jwt)
+//                )
+//            );
         return http.build();
     }
 //
