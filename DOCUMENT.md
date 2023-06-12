@@ -40,3 +40,9 @@ curl -H 'Content-Type: application/json' \
 -d '{ "title":"foo","body":"bar", "id": 1}' \
 -X POST \
 localhost:808000/contract
+
+
+#  Resource server
+
+![img.png](img.png)
+
