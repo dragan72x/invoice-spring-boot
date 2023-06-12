@@ -2,6 +2,7 @@ package com.nonya.invoice.config;
 
 import com.nimbusds.jose.shaded.gson.internal.LinkedTreeMap;
 import com.nonya.invoice.security.JwtAuthConverter;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
@@ -29,6 +30,12 @@ public class SecurityConfig {
     public static final String TEACHER = "teacher";
     public static final String STUDENT = "student";
     private final JwtAuthConverter jwtAuthConverter;
+
+//    @Value(value = "${spring.security.oauth2.resourceserver.jwt.jwk-set-uri}")
+//    private String jwks_uri;
+
+    @Value(value = "${jwt.auth.converter.resource-id}")
+    private String resource_id;
 
     public SecurityConfig(JwtAuthConverter jwtAuthConverter) {
         this.jwtAuthConverter = jwtAuthConverter;
@@ -59,11 +66,12 @@ public class SecurityConfig {
     public JwtAuthenticationConverter jwtAuthenticationConverterForKeycloak() {
         Converter<Jwt, Collection<GrantedAuthority>> jwtGrantedAuthoritiesConverter = jwt -> {
             Map<String, Object> resourceAccess = jwt.getClaim("resource_access");
-            Object client = resourceAccess.get("course-management");
+            Object client = resourceAccess.get(resource_id);
             LinkedTreeMap<String, List<String>> clientRoleMap = (LinkedTreeMap<String, List<String>>) client;
             List<String> clientRoles = new ArrayList<>(clientRoleMap.get("roles"));
             return clientRoles.stream()
-                .map(SimpleGrantedAuthority::new)
+//                .map(SimpleGrantedAuthority::new)
+                .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
                 .collect(Collectors.toList());
         };
         JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
@@ -86,7 +94,8 @@ public class SecurityConfig {
 //                WORKING
 //                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").permitAll()
 //                  END
-                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole("student")
+//                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole("student")
+                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole("user", "admin", "student")
 //                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyAuthority("student", "SCOPE_student" )
 //                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyAuthority("student", "SCOPE_student" )
 
@@ -116,27 +125,7 @@ public class SecurityConfig {
 //            );
         return http.build();
     }
-//
-//    @Bean
-//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-//        http
-//            .securityMatcher("/api/**")
-//            .authorizeHttpRequests(authorize -> authorize
-//                    .requestMatchers(HttpMethod.GET, "/actuator/**").permitAll()
-////                .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").permitAll()
-//                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole(TEACHER, STUDENT)
-//
-//                    .requestMatchers(HttpMethod.POST, "/courses", "/courses/**").hasRole(TEACHER)
-////                .requestMatchers("/user/**").hasRole("USER")
-////                .requestMatchers("/admin/**").hasRole("ADMIN")
-//
-////                .requestMatchers("/user/**").hasRole("USER")
-////                .requestMatchers("/admin/**").hasRole("ADMIN")
-//                    .anyRequest().authenticated()
-//            )
-//            .formLogin(withDefaults());
-//        return http.build();
-//    }
+
 //    @Bean
 //    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 //            .requestMatchers(HttpMethod.GET, "/test/anonymous", "/test/anonymous/**").permitAll()
