@@ -2,10 +2,13 @@ package com.nonya.invoice.dto;
 
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
+
 @Setter
 @Getter
 public class InvoiceItemDTO {
     private String description;
-    private String quantity;
-    private String rate;
+    private Long quantity;
+    private BigDecimal rate;
 }

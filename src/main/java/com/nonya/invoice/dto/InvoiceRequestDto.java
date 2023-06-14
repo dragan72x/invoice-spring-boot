@@ -6,6 +6,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.time.LocalDate;
 
 //import java.util.Date;
 
@@ -16,8 +17,8 @@ import java.sql.Date;
 public class InvoiceRequestDto {
     private Long id;
 
-    @JsonProperty("invoiceDate")
-    private Date created;
+//    @JsonProperty("invoiceDate")
+//    private LocalDate created;
 
     @JsonProperty("invoiceDueDate")
     private Date due;

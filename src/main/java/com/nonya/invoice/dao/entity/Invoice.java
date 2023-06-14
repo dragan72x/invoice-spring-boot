@@ -11,6 +11,7 @@ import lombok.Data;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.time.LocalDate;
 
 @Data
 @Entity
@@ -24,14 +25,20 @@ public class Invoice implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "nbr", nullable = false)
+    private Long nbr;
+
     @Column(name = "issuer")
     private Long issuer;
+
+    @Column(name = "invoice_user")
+    private Long invoiceUser;
 
     @Column(name = "customer")
     private Long customer;
 
     @Column(name = "created")
-    private Date created;
+    private LocalDate created;
 
     @Column(name = "due")
     private Date due;

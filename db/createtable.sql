@@ -1,7 +1,30 @@
 -- Create tables
+
+create table invoice_user
+(
+    id      bigserial primary key,
+    email   varchar(45),
+    name    varchar(255),
+    enabled boolean
+);
+
+create table role
+(
+    id   bigserial primary key,
+    name varchar(255)
+);
+
+create table user_role
+(
+    id      bigserial primary key,
+    user_id bigint references invoice_user,
+    role_id bigint references role
+);
+
+
 create table customer
 (
-    id         bigserial    primary key,
+    id         bigserial primary key,
     name       varchar(255),
     address    varchar(255),
     address2   varchar(255),
@@ -11,12 +34,14 @@ create table customer
     country    varchar(255),
     reference  varchar(255),
     is_default boolean,
-    created    date default CURRENT_DATE not null
+    created    date default CURRENT_DATE
 );
 
 create table issuer
 (
-    id              bigserial     primary key,
+    id              bigserial primary key,
+    invoice_user    bigint references invoice_user not null,
+    customer        bigint references customer,
     companyname     varchar(255),
     vatnumber       varchar(255),
     name            varchar(255),
@@ -32,34 +57,35 @@ create table issuer
     kontonummer     varchar(255),
     reference       varchar(255),
     is_active       boolean,
-    created         date         default CURRENT_DATE not null
+    created         date default CURRENT_DATE
 );
 
 create table contract
 (
     id           bigserial primary key,
+    customer     bigint references customer,
     rate         bigint,
     is_default   boolean,
-    customer     bigint references customer,
-    created      date default CURRENT_DATE not null,
-    valid_from   date                      not null,
+    valid_from   date not null,
     completed    date,
+    created      date default CURRENT_DATE,
     payment_term varchar(255)
 );
 
 
 create table invoice
 (
-    id       bigserial primary key,
-    nbr      bigint not null,
-    issuer   bigint references issuer,
-    customer bigint references customer,
-    created  date default CURRENT_DATE not null,
-    due      date,
-    executed date,
-    subtotal decimal,
-    vat      decimal,
-    total    decimal
+    id           bigserial primary key,
+    nbr          bigint not null,
+    issuer       bigint references issuer,
+    invoice_user bigint references invoice_user,
+    customer     bigint references customer,
+    created      date default CURRENT_DATE,
+    due          date,
+    executed     date,
+    subtotal     decimal,
+    vat          decimal,
+    total        decimal
 );
 
 -- auto-generated definition

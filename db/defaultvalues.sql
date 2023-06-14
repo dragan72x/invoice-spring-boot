@@ -1,7 +1,11 @@
 -- insert dfault values
-insert into public.issuer (companyname, vatnumber, name, companyaddress, companyaddress2, companycountry, email,
+
+INSERT INTO public.invoice_user(name, enabled)
+VALUES ('TestUser', true);
+
+insert into public.issuer (invoice_user,companyname, vatnumber, name, companyaddress, companyaddress2, companycountry, email,
                            phone, web, bankgiro, swish, clearingnummer, kontonummer, reference, is_active)
-values ('Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','24535 Staffanstorp','Sweden','dragan@nonyatech.com','+46(0)706643942','www.nonyatech.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Dragan Jonikic',true);
+values (1,'Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','24535 Staffanstorp','Sweden','dragan@nonyatech.com','+46(0)706643942','www.nonyatech.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Dragan Jonikic',true);
 
 
 insert into customer (name, address, address2, zip, city, state, country, reference, is_default)

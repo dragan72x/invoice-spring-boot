@@ -51,6 +51,8 @@ public class InvoiceService {
     //todo use builder
     @Transactional
     public void saveInvoice(InvoiceRequestDto invoiceRequestDto) {
+        Invoice latestInvoice = invoiceRepository.findTopByOrderByIdDesc();
+        long invoiceNumber = latestInvoice.getNbr() + 1;
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
 
         InvoiceDto invoiceDto = new InvoiceDto();
@@ -58,12 +60,13 @@ public class InvoiceService {
         invoiceDto.setIssuer(invoiceRequestDto.getIssuerDto().getId());
         invoiceDto.setDue(invoiceRequestDto.getDue());
         invoiceDto.setExecuted(invoiceRequestDto.getExecuted());
-        invoiceDto.setCreated(invoiceRequestDto.getCreated());
+//        invoiceDto.setCreated(invoiceRequestDto.getCreated());
         invoiceDto.setSubtotal(invoiceRequestDto.getSubtotal());
         //todo: verify that the calculation are correct done. By calculating your self
         invoiceDto.setVat(invoiceRequestDto.getVat());
         invoiceDto.setTotal(invoiceRequestDto.getTotal());
         Invoice entity = mapper.toEntity(invoiceDto);
+        entity.setNbr(invoiceNumber);
         Invoice ent = invoiceRepository.save(entity);
 
         InvoiceItemMapper itemMapper = Mappers.getMapper(InvoiceItemMapper.class);

@@ -30,10 +30,10 @@ public class InvoiceItem implements Serializable {
     private String description;
 
     @Column(name = "quantity")
-    private String quantity;
+    private Long quantity;
 
     @Column(name = "rate")
-    private String rate;
+    private BigDecimal rate;
 
     @Column(name = "total")
     private BigDecimal total;

@@ -89,11 +89,12 @@ public class SecurityConfig {
 //            .csrf((csrf) -> csrf
 //                .ignoringRequestMatchers("/no-csrf")
 //            )
-//            .cors().and().csrf().disable()
+            .cors().and().csrf().disable()
             .authorizeHttpRequests(authorize -> authorize
 //                WORKING
 //                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").permitAll()
 //                  END
+                    .requestMatchers(HttpMethod.GET, "/**").permitAll()
 //                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole("student")
                     .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyRole("user", "admin", "student")
 //                    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**").hasAnyAuthority("student", "SCOPE_student" )
@@ -107,7 +108,10 @@ public class SecurityConfig {
 //                    .requestMatchers("/courses**", "/courses/**").hasAnyRole(TEACHER, STUDENT)
 //                    .requestMatchers(antMatcher("/courses/**")).hasRole("student")
 //                    .requestMatchers("/courses/**").hasAnyRole(TEACHER, STUDENT)
-                    .anyRequest().authenticated()
+
+//                    .anyRequest().authenticated()
+                    .anyRequest().permitAll()
+
             )
             .oauth2ResourceServer((oauth2) -> oauth2
                 .jwt(Customizer.withDefaults())
