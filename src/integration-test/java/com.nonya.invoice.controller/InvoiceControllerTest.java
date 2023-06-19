@@ -1,11 +1,17 @@
 package com.nonya.invoice.controller;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.nonya.invoice.dto.CustomerDto;
 import com.nonya.invoice.dto.InvoiceDto;
+import com.nonya.invoice.dto.InvoiceItemDTO;
+import com.nonya.invoice.dto.InvoiceRequestDto;
+import com.nonya.invoice.dto.IssuerDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.http.HttpEntity;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.SqlGroup;
 
@@ -20,6 +26,7 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.SqlGroup;
 
+import java.math.BigDecimal;
 import java.net.URI;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -60,6 +67,41 @@ class InvoiceControllerTest {
         assertThat(result.size()).isEqualTo(1);
 
     }
+    @Test
+    void postInvoice() {
+//        assertThat(this.restTemplate.getForObject("http://localhost:" + port + "/invoices?state=latest",
+//                String.class)).contains("Hello, World");
+        CustomerDto customerDto = new CustomerDto();
+        IssuerDto issuerDto = new IssuerDto();
+
+        BigDecimal quantity = new BigDecimal(156);
+        BigDecimal rate = new BigDecimal(800);
+        InvoiceItemDTO item1 = new InvoiceItemDTO("IT-Konsult", quantity, rate);
+        InvoiceItemDTO invoiceItems [] = new InvoiceItemDTO[]{item1};
+
+//        InvoiceRequestDto reqObj = new InvoiceRequestDto();
+//
+//        HttpEntity<String> request =
+//            new HttpEntity<String>(personJsonObject.toString(), headers);
+
+//        String personResultAsJsonStr =
+//            restTemplate.postForObject(createPersonUrl, request, String.class);
+
+//        HttpEntity<String> request =
+//            new HttpEntity<String>(personJsonObject.toString(), headers);
+
+        InvoiceRequestDto invReq = new InvoiceRequestDto();
+        invReq.setInvoiceItems(invoiceItems);
+
+        HttpEntity<InvoiceRequestDto> request = new HttpEntity<InvoiceRequestDto>(invReq);
+
+        List<InvoiceDto> result = this.restTemplate.postForObject("http://localhost:" + port + "/invoices", request, List.class);
+
+        assertThat(result.size()).isEqualTo(1);
+
+    }
+
+
 
     @Test
     void save() {
