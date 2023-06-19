@@ -1,7 +1,7 @@
 -- insert dfault values
 
 INSERT INTO public.invoice_user(name, enabled)
-VALUES ('TestUser', true);
+VALUES ('Dragan', true);
 
 insert into public.issuer (invoice_user,companyname, vatnumber, name, companyaddress, companyaddress2, companycountry, email,
                            phone, web, bankgiro, swish, clearingnummer, kontonummer, reference, is_active)
@@ -9,29 +9,36 @@ values (1,'Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','2
 
 
 insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
-values ('Bosch', 'Cheles väg 34','', 24500, 'lund','Skåne','Sverige','Bosch Svensson', false );
+values ('Formatika AB', 'VÄSTRA SKRÄVLINGEVÄGEN 71 F','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', true );
 
-insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
-values ('Trafikvverket', 'Trafikvägen 34','', 34700, 'Vesterås','Vesterås','Sverige','Traffe Bengtsson', false );
+-- insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
+-- values ('Trafikvverket', 'Trafikvägen 34','', 34700, 'Vesterås','Vesterås','Sverige','Traffe Bengtsson', false );
+--
+-- insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
+-- values ('Handels Banken', 'Handelsvvägen 34','', 45200, 'Malmö','Malmö','Sverige','Handle Sigvardsson', true );
 
-insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
-values ('Handels Banken', 'Handelsvvägen 34','', 45200, 'Malmö','Malmö','Sverige','Handle Sigvardsson', true );
+insert into contract (rate, is_default, customer,  valid_from, payment_term)
+values (800, true, 1, '2023-06-20', 'Så fort slutkunden betalar');
+-- insert into contract (rate, is_default, customer,  valid_from)
+-- values (850, true, 2, '2023-05-01');
+-- insert into contract (rate, is_default, customer,  valid_from)
+-- values (800, true, 3, '2023-05-01');
 
 
-insert into contract (rate, is_default, customer,  valid_from)
-values (800, true, 1, '2023-05-01');
-insert into contract (rate, is_default, customer,  valid_from)
-values (850, true, 2, '2023-05-01');
-insert into contract (rate, is_default, customer,  valid_from)
-values (800, true, 3, '2023-05-01');
 
 -- insert into invoice (nbr, issuer, customer, due)
 -- values (78, 1, '2023-05-31');
 
-INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
-VALUES (79, 1, 1, 174400, 43600, 218000);
+-- INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
+-- VALUES (79, 1, 1, 174400, 43600, 218000);
+--
+-- INSERT INTO invoice_item(invoice,description, quantity, rate, total)
+-- VALUES (1, 'IT Konsult', 160, 900, 144000);
+-- INSERT INTO invoice_item(invoice, description, quantity, rate, total)
+-- VALUES (1, 'Coaching', 16, 1900, 30400);
 
-INSERT INTO invoice_item(invoice,description, quantity, rate, total)
-VALUES (1, 'IT Konsult', 160, 900, 144000);
-INSERT INTO invoice_item(invoice, description, quantity, rate, total)
-VALUES (1, 'Coaching', 16, 1900, 30400);
+
+INSERT INTO public.user_settings(invoice_user, key, value)
+VALUES (1, 'DEFAULT_CUSTOMER',  '1');
+INSERT INTO public.user_settings(invoice_user, key, value)
+VALUES (1, 'DEFAULT_INVOICE_NBR',  '18264');

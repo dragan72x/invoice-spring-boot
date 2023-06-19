@@ -21,6 +21,23 @@ create table user_role
     role_id bigint references role
 );
 
+create table user_settings
+(
+    id           bigserial primary key,
+    invoice_user bigint references invoice_user,
+--     settings_id bigint references settings,
+    key          varchar(255),
+    value        varchar(255)
+--     created     date default CURRENT_DATE not null
+);
+
+-- create table settings
+-- (
+--     id      bigserial primary key,
+--     key     varchar(255),
+--     value   varchar(255),
+--     created date default CURRENT_DATE not null
+-- );
 
 create table customer
 (
@@ -68,10 +85,9 @@ create table contract
     is_default   boolean,
     valid_from   date not null,
     completed    date,
-    created      date default CURRENT_DATE,
-    payment_term varchar(255)
+    payment_term varchar(255),
+    created      date default CURRENT_DATE
 );
-
 
 create table invoice
 (
