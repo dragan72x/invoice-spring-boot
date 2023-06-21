@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.Serializable;
-import java.sql.Date;
+import java.time.LocalDate;
 
 @Data
 @Getter
@@ -31,6 +31,12 @@ public class Issuer implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "invoice_user")
+    private Long invoiceUser;
+
+    @Column(name = "customer")
+    private Long customer;
+
     @Column(name = "companyname")
     private String companyname;
 
@@ -40,14 +46,23 @@ public class Issuer implements Serializable {
     @Column(name = "name")
     private String name;
 
-    @Column(name = "companyaddress")
-    private String companyaddress;
+    @Column(name = "address")
+    private String address;
 
-    @Column(name = "companyaddress2")
-    private String companyaddress2;
+    @Column(name = "address2")
+    private String address2;
 
-    @Column(name = "companycountry")
-    private String companycountry;
+    @Column(name = "zip")
+    private String zip;
+
+    @Column(name = "city")
+    private String city;
+
+    @Column(name = "state")
+    private String state;
+
+    @Column(name = "country")
+    private String country;
 
     @Column(name = "email")
     private String email;
@@ -74,9 +89,8 @@ public class Issuer implements Serializable {
     private String reference;
 
     @Column(name = "is_active")
-    private Boolean active;
+    private Boolean isActive;
 
-    @Column(name = "created", nullable = false)
-    private Date created;
-
+    @Column(name = "created")
+    private LocalDate created;
 }

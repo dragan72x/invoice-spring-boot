@@ -1,7 +1,9 @@
 package com.nonya.invoice.controller;
 
 import com.nonya.invoice.dto.ContractDto;
+import com.nonya.invoice.dto.UserSettingsDto;
 import com.nonya.invoice.service.ContractService;
+import com.nonya.invoice.service.UserSettingsService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,25 +12,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController()
 @RequestMapping("settings")
 @Slf4j
 public class SettingsController {
     @Autowired
-    ContractService service;
+    UserSettingsService service;
 
     @GetMapping("")
-    public List<ContractDto> get() {
+    public Map<String, UserSettingsDto> get() {
+//        todo filter by user, next version
         return service.getAll();
     }
     @GetMapping("/{id}")
-    public ContractDto getById(@PathVariable("id") Long id) {
+    public UserSettingsDto getById(@PathVariable("id") Long id) {
         return service.getById(id);
     }
 
-    @GetMapping("latest")
-    public List<ContractDto> getLatest() {
-        return service.getAll();
-    }
 }

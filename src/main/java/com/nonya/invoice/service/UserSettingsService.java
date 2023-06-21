@@ -13,19 +13,32 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class UserSettingsService {
     @Autowired
     UserSettingsRepository repository;
 
-    public List<UserSettingsDto> getAll() {
+    public Map<String, UserSettingsDto> getAll() {
 
         ArrayList<UserSettings> userSettings =  (ArrayList<UserSettings>) repository.findAll();
         UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
-        return mapper.toDto(userSettings);
+        List<UserSettingsDto> list = mapper.toDto(userSettings);
+        Map<String, UserSettingsDto> map =
+            list.stream().collect(Collectors.toMap(UserSettingsDto::getKey, item -> item));
+        return map;
+//        Set<String> set = new HashSet<>(Arrays.stream(list).collect(Collectors.toSet()));
+//        Set<String> set = new HashSet<>(list.stream().collect(Collectors.toSet()));
+//        HashSet<String> hashSet = (HashSet<String>)list.stream().collect(Collectors.toSet());
+
+//        return mapper.toDto(userSettings);
     }
 
     public UserSettingsDto getById(long id) {

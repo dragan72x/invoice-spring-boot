@@ -3,13 +3,13 @@
 INSERT INTO public.invoice_user(name, enabled)
 VALUES ('Dragan', true);
 
-insert into public.issuer (invoice_user,companyname, vatnumber, name, companyaddress, companyaddress2, companycountry, email,
+insert into public.issuer (invoice_user,companyname, vatnumber, name, address, zip, city, country, email,
                            phone, web, bankgiro, swish, clearingnummer, kontonummer, reference, is_active)
-values (1,'Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','24535 Staffanstorp','Sweden','dragan@nonyatech.com','+46(0)706643942','www.nonyatech.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Dragan Jonikic',true);
+values (1,'Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','24535', 'Staffanstorp','Sweden','dragan@nonyatech.com','+46(0)706643942','www.nonyatech.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Dragan Jonikic',true);
 
 
 insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
-values ('Formatika AB', 'VÄSTRA SKRÄVLINGEVÄGEN 71 F','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', true );
+values ('Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', true );
 
 -- insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
 -- values ('Trafikvverket', 'Trafikvägen 34','', 34700, 'Vesterås','Vesterås','Sverige','Traffe Bengtsson', false );
@@ -41,4 +41,11 @@ values (800, true, 1, '2023-06-20', 'Så fort slutkunden betalar');
 INSERT INTO public.user_settings(invoice_user, key, value)
 VALUES (1, 'DEFAULT_CUSTOMER',  '1');
 INSERT INTO public.user_settings(invoice_user, key, value)
+VALUES (1, 'ACTIVE_ISSUER',  '1');
+INSERT INTO public.user_settings(invoice_user, key, value)
 VALUES (1, 'DEFAULT_INVOICE_NBR',  '18264');
+INSERT INTO public.user_settings(invoice_user, key, value)
+VALUES (1, 'INVOICE_INITIATED',  'false');
+
+INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
+VALUES (18264, 1, 1, 1, 1, 1);

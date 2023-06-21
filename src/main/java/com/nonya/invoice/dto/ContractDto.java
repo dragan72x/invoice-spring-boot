@@ -19,5 +19,5 @@ public class ContractDto {
     private Date created;
     private Date validFrom;
     private Date completed;
-    private String payment_term;
+    private String paymentTerm;
 }

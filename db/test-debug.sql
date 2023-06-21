@@ -9,6 +9,12 @@
 -- );
 
 -- DROP TABLE IF EXISTS   user_settings;
-INSERT INTO public.user_settings(invoice_user, key, value)
-VALUES (1, 'DEFAULT_CUSTOMER',  '1');
-VALUES (1, 'DEFAULT_INVOICE_NBR',  '18264');
+-- INSERT INTO public.user_settings(invoice_user, key, value)
+-- INSERT INTO public.user_settings(invoice_user, key, value)
+-- VALUES (1, 'INVOICE_INITIATED',  'false');
+-- -- VALUES (1, 'DEFAULT_CUSTOMER',  '1');
+-- -- VALUES (1, 'DEFAULT_INVOICE_NBR',  '18264');
+
+
+INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
+VALUES (18264, 1, 1, 1, 1, 1);

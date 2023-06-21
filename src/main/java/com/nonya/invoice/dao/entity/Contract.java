@@ -51,6 +51,6 @@ public class Contract implements Serializable {
     private Date completed;
 
     @Column(name = "payment_term")
-    private String payment_term;
+    private String paymentTerm;
 }
 

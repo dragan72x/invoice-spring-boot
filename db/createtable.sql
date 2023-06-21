@@ -56,25 +56,28 @@ create table customer
 
 create table issuer
 (
-    id              bigserial primary key,
-    invoice_user    bigint references invoice_user not null,
-    customer        bigint references customer,
-    companyname     varchar(255),
-    vatnumber       varchar(255),
-    name            varchar(255),
-    companyaddress  varchar(255),
-    companyaddress2 varchar(255),
-    companycountry  varchar(255),
-    email           varchar(255),
-    phone           varchar(255),
-    web             varchar(255),
-    bankgiro        varchar(255),
-    swish           varchar(255),
-    clearingnummer  varchar(255),
-    kontonummer     varchar(255),
-    reference       varchar(255),
-    is_active       boolean,
-    created         date default CURRENT_DATE
+    id             bigserial primary key,
+    invoice_user   bigint references invoice_user not null,
+    customer       bigint references customer,
+    companyname    varchar(255),
+    vatnumber      varchar(255),
+    name           varchar(255),
+    address        varchar(255),
+    address2       varchar(255),
+    zip            varchar(255),
+    city           varchar(255),
+    state          varchar(255),
+    country        varchar(255),
+    email          varchar(255),
+    phone          varchar(255),
+    web            varchar(255),
+    bankgiro       varchar(255),
+    swish          varchar(255),
+    clearingnummer varchar(255),
+    kontonummer    varchar(255),
+    reference      varchar(255),
+    is_active      boolean,
+    created        date default CURRENT_DATE
 );
 
 create table contract
