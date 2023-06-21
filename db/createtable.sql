@@ -107,7 +107,6 @@ create table invoice
     total        decimal
 );
 
--- auto-generated definition
 create table invoice_item
 (
     id          bigserial primary key,
@@ -116,4 +115,22 @@ create table invoice_item
     quantity    int,
     rate        decimal,
     total       decimal
+);
+
+create table invoice_item
+(
+    id          bigserial primary key,
+    year     int,
+    month    int,
+    working_days int,
+    working_hours int
+);
+
+create table working_hours
+(
+    id            bigserial primary key,
+    year          int,
+    month         varchar(255),
+    working_days  int,
+    working_hours int
 );
