@@ -1,5 +1,15 @@
 -- insert dfault values
 
+-- Inserting organizations
+INSERT INTO organization (name) VALUES ('Nonyatech');
+
+-- Inserting some example roles
+INSERT INTO role (name) VALUES ('Admin');
+INSERT INTO role (name) VALUES ('Read-Only');
+INSERT INTO role (name) VALUES ('Read/Write');
+INSERT INTO role (name) VALUES ('Approver');
+
+
 INSERT INTO public.invoice_user(name, enabled)
 VALUES ('Dragan', true);
 
@@ -18,16 +28,16 @@ values ('Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö',
 -- values ('Handels Banken', 'Handelsvvägen 34','', 45200, 'Malmö','Malmö','Sverige','Handle Sigvardsson', true );
 
 insert into contract (rate, is_default, customer,  valid_from, payment_term)
-values (800, true, 1, '2023-06-20', 'Så fort slutkunden betalar');
+values (800, true, 1, '2024-06-20', 'Så fort slutkunden betalar');
 -- insert into contract (rate, is_default, customer,  valid_from)
--- values (850, true, 2, '2023-05-01');
+-- values (850, true, 2, '2024-05-01');
 -- insert into contract (rate, is_default, customer,  valid_from)
--- values (800, true, 3, '2023-05-01');
+-- values (800, true, 3, '2024-05-01');
 
 
 
 -- insert into invoice (nbr, issuer, customer, due)
--- values (78, 1, '2023-05-31');
+-- values (78, 1, '2024-05-31');
 
 -- INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
 -- VALUES (79, 1, 1, 174400, 43600, 218000);
@@ -53,26 +63,26 @@ VALUES (18264, 1, 1, 1, 1, 1);
 
 -- working hours
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'Januari', 21, 168);
+VALUES (2024, 'Januari', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'February', 20, 160);
+VALUES (2024, 'February', 20, 160);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'March', 23, 184);
+VALUES (2024, 'March', 23, 184);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'April', 18, 144);
+VALUES (2024, 'April', 18, 144);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'May', 21, 168);
+VALUES (2024, 'May', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'June', 19, 152);
+VALUES (2024, 'June', 19, 152);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'July', 21, 168);
+VALUES (2024, 'July', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'August', 23, 184);
+VALUES (2024, 'August', 23, 184);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'September', 21, 168);
+VALUES (2024, 'September', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'October', 22, 176);
+VALUES (2024, 'October', 22, 176);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'November', 22, 176);
+VALUES (2024, 'November', 22, 176);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'December', 19, 152);
+VALUES (2024, 'December', 19, 152);

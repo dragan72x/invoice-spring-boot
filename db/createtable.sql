@@ -1,4 +1,9 @@
 -- Create tables
+create tablE organization
+(
+    id   SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
 
 create table invoice_user
 (
@@ -8,10 +13,13 @@ create table invoice_user
     enabled boolean
 );
 
+
+
+
 create table role
 (
     id   bigserial primary key,
-    name varchar(255)
+    name varchar(50)  NOT NULL
 );
 
 create table user_role
@@ -80,6 +88,16 @@ create table issuer
     created        date default CURRENT_DATE
 );
 
+CREATE TABLE user_organization_mapping
+(
+--     id              SERIAL PRIMARY KEY,
+    user_id         INT REFERENCES invoice_user, -- References the entire table
+    organization_id INT REFERENCES organization, -- References the entire table
+    issuer_id       INT REFERENCES issuer,      -- Assuming there's an 'issuers' table
+    role_id         INT REFERENCES role,
+    PRIMARY KEY (user_id, organization_id)
+);
+
 create table contract
 (
     id           bigserial primary key,
@@ -117,14 +135,6 @@ create table invoice_item
     total       decimal
 );
 
-create table invoice_item
-(
-    id          bigserial primary key,
-    year     int,
-    month    int,
-    working_days int,
-    working_hours int
-);
 
 create table working_hours
 (

@@ -53,33 +53,33 @@ create table working_hours
 
 
 -- INSERT INTO invoice(year, month, working_days, working_hours)
--- VALUES (2023, January, 21, 168);
+-- VALUES (2024, January, 21, 168);
 
 -- INSERT INTO invoice(year, month, working_days, working_hours)
--- VALUES (2023, 1, 21, 168);
+-- VALUES (2024, 1, 21, 168);
 
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'Januari', 21, 168);
+VALUES (2024, 'Januari', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'February', 20, 160);
+VALUES (2024, 'February', 20, 160);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'March', 23, 184);
+VALUES (2024, 'March', 23, 184);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'April', 18, 144);
+VALUES (2024, 'April', 18, 144);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'May', 21, 168);
+VALUES (2024, 'May', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'June', 19, 152);
+VALUES (2024, 'June', 19, 152);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'July', 21, 168);
+VALUES (2024, 'July', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'August', 23, 184);
+VALUES (2024, 'August', 23, 184);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'September', 21, 168);
+VALUES (2024, 'September', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'October', 22, 176);
+VALUES (2024, 'October', 22, 176);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'November', 22, 176);
+VALUES (2024, 'November', 22, 176);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2023, 'December', 19, 152);
+VALUES (2024, 'December', 19, 152);
 
