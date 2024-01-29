@@ -63,26 +63,26 @@ VALUES (18264, 1, 1, 1, 1, 1);
 
 -- working hours
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'Januari', 21, 168);
+VALUES (2024, 'January', 21, 176);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'February', 20, 160);
+VALUES (2024, 'February', 20, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'March', 23, 184);
+VALUES (2024, 'March', 23, 160);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'April', 18, 144);
+VALUES (2024, 'April', 18, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
 VALUES (2024, 'May', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'June', 19, 152);
+VALUES (2024, 'June', 19, 144);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'July', 21, 168);
+VALUES (2024, 'July', 21, 184);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'August', 23, 184);
+VALUES (2024, 'August', 23, 176);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
 VALUES (2024, 'September', 21, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'October', 22, 176);
+VALUES (2024, 'October', 22, 184);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'November', 22, 176);
+VALUES (2024, 'November', 22, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
-VALUES (2024, 'December', 19, 152);
+VALUES (2024, 'December', 19, 144);
