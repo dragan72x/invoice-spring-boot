@@ -86,3 +86,9 @@ INSERT INTO public.working_hours(year, month, working_days, working_hours)
 VALUES (2024, 'November', 22, 168);
 INSERT INTO public.working_hours(year, month, working_days, working_hours)
 VALUES (2024, 'December', 19, 144);
+
+
+-- Inserting user-organization mappings
+INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (1, 1, 1, 1); -- user1 is Admin in Company A
+INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (1, 2, 1, 3); -- user1 has Read/Write access in Company B
+INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (2, 2, 1, 4); -- user2 is an Approver in Company B
