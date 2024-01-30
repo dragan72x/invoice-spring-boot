@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @RestController()
-@RequestMapping("workinghours")
+@RequestMapping("/orgs/{orgId}/workinghours")
 @Slf4j
 public class WorkingHoursController {
     @Autowired

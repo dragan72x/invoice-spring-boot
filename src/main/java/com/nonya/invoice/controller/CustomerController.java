@@ -15,13 +15,13 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController()
-@RequestMapping("customers")
+@RequestMapping("/orgs/{orgId}/customers")
 @Slf4j
 
 public class CustomerController {
     @Autowired
     CustomerService customerService;
-    @GetMapping("")
+    @GetMapping("/")
     public List<CustomerDto> getAll() {
         return customerService.getAll();
     }
