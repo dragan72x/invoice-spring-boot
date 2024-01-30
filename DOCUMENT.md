@@ -46,3 +46,12 @@ localhost:808000/contract
 
 ![img.png](img.png)
 
+
+
+Can you generete a Keycloak configuration 
+where we will 
+realm: invoice
+clients: invoice-app
+Roles: Admin, Read only, Read/Write,Approver
+Create test users for each Roles format like test_<role> e.g test_admin, ... and password exacltly the same as username. (it's ok only for test and no production at all)
+Will use inbuilt login form from keycloak and the redirection in this case should be localhost:4200 (angular app) 
