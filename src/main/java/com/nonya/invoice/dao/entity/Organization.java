@@ -21,5 +21,4 @@ public class Organization implements Serializable {
 
     @Column(name = "name", nullable = false)
     private String name;
-
 }
