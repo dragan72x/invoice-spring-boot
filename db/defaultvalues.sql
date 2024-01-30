@@ -48,14 +48,14 @@ values (800, true, 1, '2024-06-20', 'Så fort slutkunden betalar');
 -- VALUES (1, 'Coaching', 16, 1900, 30400);
 
 
-INSERT INTO public.user_settings(invoice_user, key, value)
-VALUES (1, 'DEFAULT_CUSTOMER',  '1');
-INSERT INTO public.user_settings(invoice_user, key, value)
-VALUES (1, 'ACTIVE_ISSUER',  '1');
-INSERT INTO public.user_settings(invoice_user, key, value)
-VALUES (1, 'DEFAULT_INVOICE_NBR',  '18264');
-INSERT INTO public.user_settings(invoice_user, key, value)
-VALUES (1, 'INVOICE_INITIATED',  'false');
+INSERT INTO public.user_settings(user_id,organization_id, key, value)
+VALUES (1, 1, 'DEFAULT_CUSTOMER',  '1');
+INSERT INTO public.user_settings(user_id, organization_id,key, value)
+VALUES (1,1, 'ACTIVE_ISSUER',  '1');
+INSERT INTO public.user_settings(user_id, organization_id,key, value)
+VALUES (1,1, 'DEFAULT_INVOICE_NBR',  '18264');
+INSERT INTO public.user_settings(user_id, organization_id,key, value)
+VALUES (1,1, 'INVOICE_INITIATED',  'false');
 
 INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
 VALUES (18264, 1, 1, 1, 1, 1);
@@ -90,5 +90,7 @@ VALUES (2024, 'December', 19, 144);
 
 -- Inserting user-organization mappings
 INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (1, 1, 1, 1); -- user1 is Admin in Company A
-INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (1, 2, 1, 3); -- user1 has Read/Write access in Company B
-INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (2, 2, 1, 4); -- user2 is an Approver in Company B
+-- INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (1, 2, 1, 3); -- user1 has Read/Write access in Company B
+-- INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (2, 2, 1, 4); -- user2 is an Approver in Company B
+
+

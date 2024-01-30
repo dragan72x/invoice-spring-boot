@@ -21,7 +21,6 @@ import java.sql.Date;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
 @Table(name = "contract")
 public class Contract implements Serializable {
 

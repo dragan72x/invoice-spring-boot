@@ -34,6 +34,9 @@ public class UserSettings {
     @Column(name = "invoice_user")
     private Long invoiceUser;
 
+    @Column(name = "organization_id")
+    private Long organizationId;
+
     @Column(name = "key")
     private String key;
 

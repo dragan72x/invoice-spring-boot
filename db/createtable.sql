@@ -14,8 +14,6 @@ create table invoice_user
 );
 
 
-
-
 create table role
 (
     id   bigserial primary key,
@@ -32,11 +30,10 @@ create table user_role
 create table user_settings
 (
     id           bigserial primary key,
-    invoice_user bigint references invoice_user,
---     settings_id bigint references settings,
+    user_id      bigint references invoice_user,
+    organization_id bigint references organization,
     key          varchar(255),
     value        varchar(255)
---     created     date default CURRENT_DATE not null
 );
 
 -- create table settings
@@ -90,7 +87,6 @@ create table issuer
 
 CREATE TABLE user_organization_mapping
 (
---     id              SERIAL PRIMARY KEY,
     user_id         INT REFERENCES invoice_user, -- References the entire table
     organization_id INT REFERENCES organization, -- References the entire table
     issuer_id       INT REFERENCES issuer,      -- Assuming there's an 'issuers' table
