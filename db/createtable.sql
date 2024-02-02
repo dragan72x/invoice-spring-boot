@@ -8,11 +8,20 @@ create tablE organization
 create table invoice_user
 (
     id      bigserial primary key,
-    email   varchar(45),
     name    varchar(255),
+    email   varchar(45),
+    org          bigint references organization,
     enabled boolean
 );
 
+-- The consult who is doing the job
+create table reference_user
+(
+    id      bigserial primary key,
+    name    varchar(255),
+    email   varchar(45),
+    org     bigint references organization
+);
 
 create table role
 (
@@ -23,15 +32,15 @@ create table role
 create table user_role
 (
     id      bigserial primary key,
-    user_id bigint references invoice_user,
-    role_id bigint references role
+    invoice_user    bigint references invoice_user,
+    role    bigint references role
 );
 
 create table user_settings
 (
     id           bigserial primary key,
-    user_id      bigint references invoice_user,
-    organization_id bigint references organization,
+    invoice_user         bigint references invoice_user,
+    org          bigint references organization,
     key          varchar(255),
     value        varchar(255)
 );
@@ -47,6 +56,7 @@ create table user_settings
 create table customer
 (
     id         bigserial primary key,
+    org       bigint references organization,
     name       varchar(255),
     address    varchar(255),
     address2   varchar(255),
@@ -62,6 +72,7 @@ create table customer
 create table issuer
 (
     id             bigserial primary key,
+    org            bigint references organization,
     invoice_user   bigint references invoice_user not null,
     customer       bigint references customer,
     companyname    varchar(255),
@@ -87,29 +98,32 @@ create table issuer
 
 CREATE TABLE user_organization_mapping
 (
-    user_id         INT REFERENCES invoice_user, -- References the entire table
-    organization_id INT REFERENCES organization, -- References the entire table
-    issuer_id       INT REFERENCES issuer,      -- Assuming there's an 'issuers' table
-    role_id         INT REFERENCES role,
-    PRIMARY KEY (user_id, organization_id)
+    invoice_user         INT REFERENCES invoice_user, -- References the entire table
+    org          INT REFERENCES organization, -- References the entire table
+    issuer       INT REFERENCES issuer,      -- Assuming there's an 'issuers' table
+    role         INT REFERENCES role,
+    PRIMARY KEY (invoice_user, org)
 );
 
 create table contract
 (
-    id           bigserial primary key,
-    customer     bigint references customer,
-    rate         bigint,
-    is_default   boolean,
-    valid_from   date not null,
-    completed    date,
-    payment_term varchar(255),
-    created      date default CURRENT_DATE
+    id                 bigserial primary key,
+    customer           bigint references customer,
+    reference_user     bigint references reference_user,
+    org                bigint references organization,
+    rate               bigint,
+    is_default         boolean,
+    valid_from         date not null,
+    completed          date,
+    payment_term       varchar(255),
+    created            date default CURRENT_DATE
 );
 
 create table invoice
 (
     id           bigserial primary key,
     nbr          bigint not null,
+    org          bigint references organization,
     issuer       bigint references issuer,
     invoice_user bigint references invoice_user,
     customer     bigint references customer,

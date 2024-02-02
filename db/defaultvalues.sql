@@ -1,7 +1,8 @@
 -- insert dfault values
 
 -- Inserting organizations
-INSERT INTO organization (name) VALUES ('Nonyatech');
+INSERT INTO organization (name) VALUES ('Nonyatech AB');
+INSERT INTO organization (name) VALUES ('Xpertico AB');
 
 -- Inserting some example roles
 INSERT INTO role (name) VALUES ('Admin');
@@ -10,16 +11,28 @@ INSERT INTO role (name) VALUES ('Read/Write');
 INSERT INTO role (name) VALUES ('Approver');
 
 
-INSERT INTO public.invoice_user(name, enabled)
-VALUES ('Dragan', true);
+INSERT INTO public.invoice_user(name, org)
+VALUES ('Dragan', 1);
+INSERT INTO public.invoice_user(name, org)
+VALUES ('Xpert', 2);
 
-insert into public.issuer (invoice_user,companyname, vatnumber, name, address, zip, city, country, email,
+insert into public.issuer(org, invoice_user,companyname, vatnumber, name, address, zip, city, country, email,
                            phone, web, bankgiro, swish, clearingnummer, kontonummer, reference, is_active)
-values (1,'Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','24535', 'Staffanstorp','Sweden','dragan@nonyatech.com','+46(0)706643942','www.nonyatech.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Dragan Jonikic',true);
+values (1, 1,'Nonyatech AB','559116-7084','Dragan Jonikic','Glasförgyllaren 70','24535', 'Staffanstorp','Sweden','dragan@nonyatech.com','+46(0)706643942','www.nonyatech.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Dragan Jonikic',true);
+
+insert into public.issuer(org, invoice_user,companyname, vatnumber, name, address, zip, city, country, email,
+                          phone, web, bankgiro, swish, clearingnummer, kontonummer, reference, is_active)
+values (2, 2,'Xpertico AB','559116-7084','Xpert Xpertico','Glasförgyllaren 70','24535', 'Staffanstorp','Sweden','xpert@xpertico.com','+46(0)706643942','www.xpertico.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Xper Xpertico',true);
 
 
-insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
-values ('Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', true );
+insert into customer(org,name, address, address2, zip, city, state, country, reference, is_default)
+values (1, 'Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', true );
+
+insert into reference_user(name, email, org)
+values ('Dragan Jonikic', 'dragan@nonyatech.com', 1);
+
+-- insert into reference_user(name, email, org)
+-- values ('Dragan Jonikic', 'dragan@nonyatech.com',1)
 
 -- insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
 -- values ('Trafikvverket', 'Trafikvägen 34','', 34700, 'Vesterås','Vesterås','Sverige','Traffe Bengtsson', false );
@@ -27,8 +40,18 @@ values ('Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö',
 -- insert into customer (name, address, address2, zip, city, state, country, reference, is_default)
 -- values ('Handels Banken', 'Handelsvvägen 34','', 45200, 'Malmö','Malmö','Sverige','Handle Sigvardsson', true );
 
-insert into contract (rate, is_default, customer,  valid_from, payment_term)
-values (800, true, 1, '2024-06-20', 'Så fort slutkunden betalar');
+-- values (850, true, 1, '2024-06-20', 'Så fort slutkunden betalar');
+-- insert into contract (rate, is_default, customer,  valid_from, payment_term)
+-- insert into contract (rate, is_default, customer,  valid_from, payment_term, organization, reference)
+-- values (800, true, 1, '2024-06-20', 'Så fort slutkunden betalar');
+
+
+insert into  contract(customer, reference_user, org, rate, is_default, valid_from, completed, payment_term)
+VALUES (1,1, 1, 800, false, '2023-06-27', '2023-12-26', 'Så fort slutkunden betalar');
+
+insert into contract(customer, reference_user, org, rate, is_default, valid_from, completed, payment_term)
+VALUES (1,1, 1, 850, true, '2024-01-01', '2024-07-26', 'Så fort slutkunden betalar');
+
 -- insert into contract (rate, is_default, customer,  valid_from)
 -- values (850, true, 2, '2024-05-01');
 -- insert into contract (rate, is_default, customer,  valid_from)
@@ -48,13 +71,13 @@ values (800, true, 1, '2024-06-20', 'Så fort slutkunden betalar');
 -- VALUES (1, 'Coaching', 16, 1900, 30400);
 
 
-INSERT INTO public.user_settings(user_id,organization_id, key, value)
+INSERT INTO public.user_settings(invoice_user,org, key, value)
 VALUES (1, 1, 'DEFAULT_CUSTOMER',  '1');
-INSERT INTO public.user_settings(user_id, organization_id,key, value)
+INSERT INTO public.user_settings(invoice_user, org,key, value)
 VALUES (1,1, 'ACTIVE_ISSUER',  '1');
-INSERT INTO public.user_settings(user_id, organization_id,key, value)
+INSERT INTO public.user_settings(invoice_user, org,key, value)
 VALUES (1,1, 'DEFAULT_INVOICE_NBR',  '18264');
-INSERT INTO public.user_settings(user_id, organization_id,key, value)
+INSERT INTO public.user_settings(invoice_user, org,key, value)
 VALUES (1,1, 'INVOICE_INITIATED',  'false');
 
 INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
@@ -89,7 +112,7 @@ VALUES (2024, 'December', 19, 144);
 
 
 -- Inserting user-organization mappings
-INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (1, 1, 1, 1); -- user1 is Admin in Company A
+INSERT INTO user_organization_mapping (invoice_user, org, issuer, role) VALUES (1, 1, 1, 1); -- user1 is Admin in Company A
 -- INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (1, 2, 1, 3); -- user1 has Read/Write access in Company B
 -- INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (2, 2, 1, 4); -- user2 is an Approver in Company B
 

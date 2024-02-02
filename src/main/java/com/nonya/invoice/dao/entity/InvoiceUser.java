@@ -1,5 +1,8 @@
 package com.nonya.invoice.dao.entity;
 
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import lombok.Data;
 
 import jakarta.persistence.Column;
@@ -44,5 +47,9 @@ public class InvoiceUser implements Serializable {
 
     @Column(name = "enabled")
     private Boolean enabled;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "org")
+    private Organization org;
 
 }

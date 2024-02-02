@@ -1,5 +1,8 @@
 package com.nonya.invoice.dao.entity;
 
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import lombok.Data;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,5 +34,13 @@ public class UserRole implements Serializable {
 
     @Column(name = "role_id")
     private Long roleId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "invoice_user")
+    private InvoiceUser invoiceUser;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "role")
+    private Role role;
 
 }

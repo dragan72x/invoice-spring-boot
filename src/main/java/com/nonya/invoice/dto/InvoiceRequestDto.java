@@ -31,6 +31,9 @@ public class InvoiceRequestDto {
     @JsonProperty("customer")
     private CustomerDto customerDto;
 
+    @JsonProperty("contract")
+    private ContractDto contractDto;
+
     @JsonProperty("issuer")
     private IssuerDto issuerDto;
 
