@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController()
-@RequestMapping("settings")
+@RequestMapping("/orgs/{orgId}/settings")
 @Slf4j
 public class SettingsController {
     @Autowired
