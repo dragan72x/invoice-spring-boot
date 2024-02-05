@@ -12,6 +12,25 @@ public class CustomJwt extends JwtAuthenticationToken {
 
     private String lastname;
 
+    private String userName;
+    private String Org;
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public String getOrg() {
+        return Org;
+    }
+
+    public void setOrg(String org) {
+        Org = org;
+    }
+
     public CustomJwt(Jwt jwt, Collection<? extends GrantedAuthority> authorities) {
         super(jwt, authorities);
     }

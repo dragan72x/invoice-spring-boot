@@ -8,19 +8,25 @@ import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class CustomJwtConverter implements Converter<Jwt, CustomJwt> {
 
     @Override
     public CustomJwt convert(@NonNull Jwt jwt) {
-        // Extract claims and authorities as needed
+        // Extract claims and authorities as neededd4
         Collection<GrantedAuthority> authorities = extractAuthorities(jwt);
 
+        Collection<GrantedAuthority> roleAuth = extractAuth(jwt);
         // You can also map other information from the Jwt to the custom token
         var customJwt = new CustomJwt(jwt, authorities);
         customJwt.setFirstname(jwt.getClaimAsString("given_name"));
         customJwt.setLastname(jwt.getClaimAsString("family_name"));
+        customJwt.setUserName(jwt.getClaimAsString("preferred_username"));
         return customJwt;
     }
 
@@ -39,5 +45,31 @@ public class CustomJwtConverter implements Converter<Jwt, CustomJwt> {
         }
 
         return authorities;
+    }
+
+    public Collection<GrantedAuthority> extractAuth(Jwt jwt) {
+        Set<GrantedAuthority> grantedAuthorities = new HashSet<>();
+
+        // Extracting roles from resource_access
+        Map<String, Object> resourceAccess = jwt.getClaimAsMap("resource_access");
+        if (resourceAccess.containsKey("invoice-client")) {
+            Map<String, Object> invoiceClient = (Map<String, Object>) resourceAccess.get("invoice-client");
+            List<String> roles = (List<String>) invoiceClient.get("roles");
+            if (roles != null) {
+                grantedAuthorities.addAll(roles.stream()
+                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
+                    .collect(Collectors.toSet()));
+            }
+        }
+
+        // Extracting groups
+        List<String> groups = jwt.getClaim("groups");
+        if (groups != null) {
+            grantedAuthorities.addAll(groups.stream()
+                .map(group -> new SimpleGrantedAuthority("GROUP_" + group.toUpperCase()))
+                .collect(Collectors.toSet()));
+        }
+
+        return grantedAuthorities;
     }
 }

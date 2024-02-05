@@ -28,8 +28,14 @@ values (2, 2,'Xpertico AB','559116-7084','Xpert Xpertico','Glasförgyllaren 70',
 insert into customer(org,name, address, address2, zip, city, state, country, reference, is_default)
 values (1, 'Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', true );
 
+insert into customer(org,name, address, address2, zip, city, state, country, reference, is_default)
+values (1, 'Cyberway', 'Malmö Dockan 23','', '225 64', 'Malmö','Skåne','Sverige','Dragan Jonikic', true );
+
 insert into reference_user(name, email, org)
 values ('Dragan Jonikic', 'dragan@nonyatech.com', 1);
+
+insert into reference_user(name, email, org)
+values ('David Möler', 'david@tri.com', 1);
 
 -- insert into reference_user(name, email, org)
 -- values ('Dragan Jonikic', 'dragan@nonyatech.com',1)
@@ -51,6 +57,9 @@ VALUES (1,1, 1, 800, false, '2023-06-27', '2023-12-26', 'Så fort slutkunden bet
 
 insert into contract(customer, reference_user, org, rate, is_default, valid_from, completed, payment_term)
 VALUES (1,1, 1, 850, true, '2024-01-01', '2024-07-26', 'Så fort slutkunden betalar');
+
+insert into contract(customer, reference_user, org, rate, is_default, valid_from, completed, payment_term)
+VALUES (1,2, 1, 850, true, '2024-02-01', '2024-08-26', '60 dagar');
 
 -- insert into contract (rate, is_default, customer,  valid_from)
 -- values (850, true, 2, '2024-05-01');

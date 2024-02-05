@@ -49,5 +49,4 @@ public class UserSettingsService {
         }
         return null;
     }
-
 }

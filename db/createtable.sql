@@ -5,12 +5,13 @@ create tablE organization
     name VARCHAR(100) NOT NULL
 );
 
+-- the one who handles the invoice, with corect permissions
 create table invoice_user
 (
     id      bigserial primary key,
     name    varchar(255),
     email   varchar(45),
-    org          bigint references organization,
+    org     bigint references organization,
     enabled boolean
 );
 
@@ -31,18 +32,18 @@ create table role
 
 create table user_role
 (
-    id      bigserial primary key,
+    id              bigserial primary key,
     invoice_user    bigint references invoice_user,
-    role    bigint references role
+    role            bigint references role
 );
 
 create table user_settings
 (
-    id           bigserial primary key,
+    id                   bigserial primary key,
     invoice_user         bigint references invoice_user,
-    org          bigint references organization,
-    key          varchar(255),
-    value        varchar(255)
+    org                  bigint references organization,
+    key                  varchar(255),
+    value                varchar(255)
 );
 
 -- create table settings
@@ -56,7 +57,7 @@ create table user_settings
 create table customer
 (
     id         bigserial primary key,
-    org       bigint references organization,
+    org        bigint references organization,
     name       varchar(255),
     address    varchar(255),
     address2   varchar(255),
@@ -69,6 +70,7 @@ create table customer
     created    date default CURRENT_DATE
 );
 
+-- utfärdare
 create table issuer
 (
     id             bigserial primary key,
@@ -98,10 +100,10 @@ create table issuer
 
 CREATE TABLE user_organization_mapping
 (
-    invoice_user         INT REFERENCES invoice_user, -- References the entire table
-    org          INT REFERENCES organization, -- References the entire table
-    issuer       INT REFERENCES issuer,      -- Assuming there's an 'issuers' table
-    role         INT REFERENCES role,
+    invoice_user    INT REFERENCES invoice_user, -- References the entire table
+    org             INT REFERENCES organization, -- References the entire table
+    issuer          INT REFERENCES issuer,      -- Assuming there's an 'issuers' table
+    role            INT REFERENCES role,
     PRIMARY KEY (invoice_user, org)
 );
 

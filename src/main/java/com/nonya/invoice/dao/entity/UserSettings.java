@@ -37,17 +37,14 @@ public class UserSettings {
     @Column(name = "invoice_user")
     private Long invoiceUser;
 
-    @Column(name = "organization_id")
-    private Long organizationId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "org")
+    private Organization org;
+
 
     @Column(name = "key")
     private String key;
 
     @Column(name = "value")
     private String value;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "org")
-    private Organization org;
-
 }
