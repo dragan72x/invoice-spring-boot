@@ -70,7 +70,7 @@ create table customer
     created    date default CURRENT_DATE
 );
 
--- utfärdare
+-- utfärdare så som opprganization :=)
 create table issuer
 (
     id             bigserial primary key,

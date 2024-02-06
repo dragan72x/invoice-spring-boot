@@ -26,7 +26,7 @@ values (2, 2,'Xpertico AB','559116-7084','Xpert Xpertico','Glasförgyllaren 70',
 
 
 insert into customer(org,name, address, address2, zip, city, state, country, reference, is_default)
-values (1, 'Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', true );
+values (1, 'Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', false );
 
 insert into customer(org,name, address, address2, zip, city, state, country, reference, is_default)
 values (1, 'Cyberway', 'Malmö Dockan 23','', '225 64', 'Malmö','Skåne','Sverige','Dragan Jonikic', true );
