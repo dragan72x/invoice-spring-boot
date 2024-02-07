@@ -13,30 +13,34 @@ import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+// Other imports remain the same
 public class CustomOrganizationFilter extends OncePerRequestFilter {
+
+
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-        throws ServletException, IOException {
+            throws ServletException, IOException {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof Jwt) {
             Jwt jwt = (Jwt) authentication.getPrincipal();
             List<String> userGroups = (List<String>) jwt.getClaims().getOrDefault("groups", List.of());
-            // Modify each entry in the list
             userGroups = userGroups.stream()
-                .map(s -> s.replaceFirst("^/", ""))
-                .collect(Collectors.toList());
+                    .map(s -> s.replaceFirst("^/", ""))
+                    .collect(Collectors.toList());
 
-            // Extract the organization ID from the URL
             String path = request.getRequestURI();
             String[] parts = path.split("/");
-            // Assuming the organization ID is the second segment in the path
-            if (parts.length > 1) {
-                String orgId = parts[2];
+            // Make sure you are using the correct index based on your URL path structure
+            if (parts.length > 2) { // Adjusted to index 2 if orgId is the third segment
+                String orgIdEncoded = parts[2]; // Assuming orgId is the third segment
+                // Decode the orgId
+                String orgId = URLDecoder.decode(orgIdEncoded, StandardCharsets.UTF_8.name());
 
                 if (!userGroups.contains(orgId)) {
-                    // User does not have access to this organization
                     response.sendError(HttpServletResponse.SC_FORBIDDEN, "Access Denied");
                     return;
                 }

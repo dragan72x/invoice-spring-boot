@@ -34,8 +34,9 @@ public class UserSettings {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "invoice_user")
-    private Long invoiceUser;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "invoice_user")
+    private InvoiceUser invoiceUser;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "org")

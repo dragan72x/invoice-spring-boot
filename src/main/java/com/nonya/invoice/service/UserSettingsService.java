@@ -1,11 +1,13 @@
 package com.nonya.invoice.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.nonya.invoice.dao.entity.Contract;
 import com.nonya.invoice.dao.entity.UserSettings;
 import com.nonya.invoice.dao.repository.ContractRepository;
 import com.nonya.invoice.dao.repository.UserSettingsRepository;
 import com.nonya.invoice.dto.ContractDto;
 import com.nonya.invoice.dto.UserSettingsDto;
+import com.nonya.invoice.dto.UserSettingsResponseDto;
 import com.nonya.invoice.mapper.ContractMapper;
 import com.nonya.invoice.mapper.UserSettingsMapper;
 import org.mapstruct.factory.Mappers;
@@ -26,6 +28,20 @@ public class UserSettingsService {
     @Autowired
     UserSettingsRepository repository;
 
+    public UserSettingsResponseDto getAllByOrgIdAndUsername(String orgName, String userName) {
+        List<UserSettings> userSettings = repository.findByInvoiceUserNameAndOrgName(userName, orgName);
+        UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
+        List<UserSettingsDto> list = mapper.toDto(userSettings);
+        return new UserSettingsResponseDto(list);
+    }
+//    public UserSettingsResponseDto getAllByOrgIdAndUsername(String orgName, String userName) throws JsonProcessingException {
+//        List<UserSettings> userSettings = repository.findByInvoiceUserNameAndOrgName(userName, orgName);
+//        UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
+//        List<UserSettingsDto> list = mapper.toDto(userSettings);
+//        UserSettingsResponseDto userSettingsResponseDto = new UserSettingsResponseDto();
+//        userSettingsResponseDto.setUserSettingsDto(list);
+//        return userSettingsResponseDto;
+//    }
     public Map<String, UserSettingsDto> getAll() {
 
         ArrayList<UserSettings> userSettings =  (ArrayList<UserSettings>) repository.findAll();

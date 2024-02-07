@@ -1,5 +1,6 @@
 package com.nonya.invoice.dto;
 
+import com.nonya.invoice.dao.entity.InvoiceUser;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,7 +12,7 @@ import lombok.Setter;
 @Getter
 public class UserSettingsDto {
     private Long id;
-    private Long invoiceUser;
+    private InvoiceUserDTO invoiceUser;
     private String key;
     private String value;
 }
