@@ -1,22 +1,18 @@
 package com.nonya.invoice.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.nonya.invoice.dto.ContractDto;
-import com.nonya.invoice.dto.UserSettingsDto;
-import com.nonya.invoice.dto.UserSettingsResponseDto;
+import com.nonya.invoice.dto.*;
 import com.nonya.invoice.jwt.CustomJwt;
 import com.nonya.invoice.service.ContractService;
 import com.nonya.invoice.service.UserSettingsService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -64,4 +60,18 @@ public class SettingsController {
     public UserSettingsDto getById(@PathVariable("id") Long id) {
         return service.getById(id);
     }
+
+    @PostMapping(consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+    public void addOne(@RequestBody UserSettingsRequestDtoOne userSettingsRequestDtoOne) {
+        System.out.print(" ");
+        System.out.print(userSettingsRequestDtoOne);
+        service.save(userSettingsRequestDtoOne);
+    }
+    @PostMapping(value = "/bulk", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+    public void add(@RequestBody UserSettingsRequestDto requestModel) {
+        System.out.print(" ");
+        System.out.print(requestModel);
+        service.saveSettings(requestModel);
+    }
+
 }

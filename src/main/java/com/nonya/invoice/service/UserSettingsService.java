@@ -5,11 +5,10 @@ import com.nonya.invoice.dao.entity.Contract;
 import com.nonya.invoice.dao.entity.UserSettings;
 import com.nonya.invoice.dao.repository.ContractRepository;
 import com.nonya.invoice.dao.repository.UserSettingsRepository;
-import com.nonya.invoice.dto.ContractDto;
-import com.nonya.invoice.dto.UserSettingsDto;
-import com.nonya.invoice.dto.UserSettingsResponseDto;
+import com.nonya.invoice.dto.*;
 import com.nonya.invoice.mapper.ContractMapper;
 import com.nonya.invoice.mapper.UserSettingsMapper;
+import jakarta.transaction.Transactional;
 import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -64,5 +63,20 @@ public class UserSettingsService {
             return mapper.toDto(op.get());
         }
         return null;
+    }
+
+
+    @Transactional
+    public void save(UserSettingsRequestDtoOne userSettingsRequestDtoOne) {
+        UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
+        UserSettings entity = mapper.toEntity(userSettingsRequestDtoOne);
+        repository.save(entity);
+    }
+
+    @Transactional
+    public void saveSettings(UserSettingsRequestDto userSettingsRequestDto) {
+        UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
+        UserSettings entity = mapper.toEntity(userSettingsRequestDto);
+        repository.save(entity);
     }
 }
