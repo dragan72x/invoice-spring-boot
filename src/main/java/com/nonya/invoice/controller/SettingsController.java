@@ -31,16 +31,13 @@ public class SettingsController {
 
     @GetMapping("")
     public ResponseEntity<UserSettingsResponseDto> getSettings(@PathVariable("org") String orgName) {
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        CustomJwt jwt = (CustomJwt) authentication.getPrincipal();
-////        if (authentication == null || !(authentication.getPrincipal() instanceof CustomJwt)) {
-////            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
-////        }
-//        if (authentication == null ) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//        if (authentication == null || !(authentication.getPrincipal() instanceof CustomJwt)) {
 //            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
 //        }
-//        CustomJwt jwt = (CustomJwt) authentication.getPrincipal();
-//        CustomJwt jwt = (CustomJwt) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if (authentication == null ) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
+        }
         var jwt = (CustomJwt) SecurityContextHolder.getContext().getAuthentication();
         String username = jwt.getUserName(); // Extract the username
         UserSettingsResponseDto response = service.getAllByOrgIdAndUsername(orgName, username); // Pass orgId and username to service
