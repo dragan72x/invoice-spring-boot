@@ -35,7 +35,7 @@ public interface UserSettingsMapper extends EntityMapper<UserSettingsDto, UserSe
 
     UserSettings toEntity(UserSettingsRequestDto requestDto);
 
-    UserSettings toEntity(UserSettingsRequestDtoOne requestDtoOne);
+//    UserSettings toEntity(UserSettingsRequestDtoOne requestDtoOne);
 
     UserSettingsRequestDto toRequestDto(UserSettingsDto dto);
 //    UserSettingsRequestDto toRequestDto(UserSettingsDto dto);
