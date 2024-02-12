@@ -9,9 +9,14 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface UserSettingsRepository extends JpaRepository<UserSettings, Long>, JpaSpecificationExecutor<UserSettings> {
+    //    @Query("SELECT us FROM UserSettings us " +
+//            "JOIN us.invoiceUser iu " +
+//            "JOIN us.org o " +
+//            "WHERE iu.name = :invoiceUserName AND o.name = :orgName")
+//    List<UserSettings> findByInvoiceUserNameAndOrgName(@Param("invoiceUserName") String invoiceUserName, @Param("orgName") String orgName);
     @Query("SELECT us FROM UserSettings us " +
             "JOIN us.invoiceUser iu " +
             "JOIN us.org o " +
-            "WHERE iu.name = :invoiceUserName AND o.name = :orgName")
-    List<UserSettings> findByInvoiceUserNameAndOrgName(@Param("invoiceUserName") String invoiceUserName, @Param("orgName") String orgName);
+            "WHERE iu.id = :invoiceUserId AND o.id = :orgId")
+    List<UserSettings> findByInvoiceUserIdAndOrgId(@Param("invoiceUserId") Long invoiceUserId, @Param("orgId") Long orgId);
 }

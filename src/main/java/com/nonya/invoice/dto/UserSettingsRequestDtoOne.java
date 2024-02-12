@@ -13,7 +13,7 @@ import lombok.Setter;
 @Getter
 public class UserSettingsRequestDtoOne {
     private Long id;
-    private InvoiceUser invoiceUser;
+    private Long invoiceUser;
     private String key;
     private String value;
 }

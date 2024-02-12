@@ -2,11 +2,16 @@ package com.nonya.invoice.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.nonya.invoice.dao.entity.Contract;
+import com.nonya.invoice.dao.entity.InvoiceUser;
+import com.nonya.invoice.dao.entity.Organization;
 import com.nonya.invoice.dao.entity.UserSettings;
 import com.nonya.invoice.dao.repository.ContractRepository;
+import com.nonya.invoice.dao.repository.InvoiceUserRepository;
+import com.nonya.invoice.dao.repository.OrganizationRepository;
 import com.nonya.invoice.dao.repository.UserSettingsRepository;
 import com.nonya.invoice.dto.*;
 import com.nonya.invoice.mapper.ContractMapper;
+import com.nonya.invoice.mapper.IssuerMapper;
 import com.nonya.invoice.mapper.UserSettingsMapper;
 import jakarta.transaction.Transactional;
 import org.mapstruct.factory.Mappers;
@@ -27,8 +32,25 @@ public class UserSettingsService {
     @Autowired
     UserSettingsRepository repository;
 
+    @Autowired
+    InvoiceUserRepository invoiceUserRepository;
+    @Autowired
+    OrganizationRepository organizationRepository;
+
     public UserSettingsResponseDto getAllByOrgIdAndUsername(String orgName, String userName) {
-        List<UserSettings> userSettings = repository.findByInvoiceUserNameAndOrgName(userName, orgName);
+        Optional<Organization> op = organizationRepository.findByName(orgName);
+        Organization org = null;
+        if (op.isPresent()) {
+            org = op.get();
+        }
+        Optional<InvoiceUser> invoiceUserOp = invoiceUserRepository.findByNameIgnoreCaseAndOrgId(userName, org.getId());
+        InvoiceUser invoiceUser = null;
+        if (invoiceUserOp.isPresent()) {
+            invoiceUser = invoiceUserOp.get();
+        }
+
+        List<UserSettings> userSettings = repository.findByInvoiceUserIdAndOrgId(invoiceUser.getId(), org.getId());
+//        List<UserSettings> userSettings = repository.findByInvoiceUserIdAndOrgId(1L, 1);
         UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
         List<UserSettingsDto> list = mapper.toDto(userSettings);
         return new UserSettingsResponseDto(list);
@@ -67,9 +89,18 @@ public class UserSettingsService {
 
 
     @Transactional
-    public void save(UserSettingsRequestDtoOne userSettingsRequestDtoOne) {
-        UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
-        UserSettings entity = mapper.toEntity(userSettingsRequestDtoOne);
+    public void save(UserSettingsRequestDtoOne userSettingsRequestDtoOne, String org) {
+//        UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
+//        UserSettings entity = mapper.toEntity(userSettingsRequestDtoOne);
+        UserSettings entity = new UserSettings();
+        InvoiceUser invoiceUser = invoiceUserRepository.getReferenceById(userSettingsRequestDtoOne.getInvoiceUser());
+        Optional<Organization> op = organizationRepository.findByName(org);
+        if (op.isPresent()) {
+            entity.setOrg(op.get());
+        }
+        entity.setInvoiceUser(invoiceUser);
+        entity.setKey(userSettingsRequestDtoOne.getKey());
+        entity.setValue(userSettingsRequestDtoOne.getValue());
         repository.save(entity);
     }
 
