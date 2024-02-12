@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,7 +30,7 @@ public class CustomerService {
 ////         return dtos;
 //        return null;
 
-        ArrayList<Customer> customers =  (ArrayList<Customer>) repository.findAll();
+        ArrayList<Customer> customers = (ArrayList<Customer>) repository.findAll();
         CustomerMapper mapper = Mappers.getMapper(CustomerMapper.class);
         return mapper.toDto(customers);
     }
@@ -46,7 +45,7 @@ public class CustomerService {
     }
 
     public ContractDto getContract(long customer) {
-        Contract contract =  contractRepository.findAllContracts(customer);
+        Contract contract = contractRepository.findAllContracts(customer);
         ContractMapper mapper = Mappers.getMapper(ContractMapper.class);
         return mapper.toDto(contract);
 

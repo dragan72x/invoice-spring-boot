@@ -14,7 +14,7 @@ import java.text.MessageFormat;
 @CrossOrigin(
         origins = "http://localhost:4200",
         allowedHeaders = "*",
-        methods = { RequestMethod.GET }
+        methods = {RequestMethod.GET}
 )
 public class HelloController {
 
@@ -28,5 +28,6 @@ public class HelloController {
         return new Message(message);
     }
 
-    record Message(String message) {}
+    record Message(String message) {
+    }
 }

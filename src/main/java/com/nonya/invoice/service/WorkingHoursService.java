@@ -18,13 +18,13 @@ public class WorkingHoursService {
     WorkingHoursRepository repository;
 
     public List<WorkingHoursDTO> getAll() {
-        ArrayList<WorkingHours> workingHours =  (ArrayList<WorkingHours>) repository.findAll();
+        ArrayList<WorkingHours> workingHours = (ArrayList<WorkingHours>) repository.findAll();
         WorkingHourMapper mapper = Mappers.getMapper(WorkingHourMapper.class);
         return mapper.toDto(workingHours);
     }
 
     public WorkingHoursDTO getById(long id) {
-        Optional<WorkingHours> op =  repository.findById(id);
+        Optional<WorkingHours> op = repository.findById(id);
         if (op.isPresent()) {
             WorkingHourMapper mapper = Mappers.getMapper(WorkingHourMapper.class);
             return mapper.toDto(op.get());
@@ -33,7 +33,7 @@ public class WorkingHoursService {
     }
 
     public WorkingHoursDTO getByMonth(String month) {
-        Optional<WorkingHours> op =  repository.findByMonth(month);
+        Optional<WorkingHours> op = repository.findByMonth(month);
         if (op.isPresent()) {
             WorkingHourMapper mapper = Mappers.getMapper(WorkingHourMapper.class);
             return mapper.toDto(op.get());

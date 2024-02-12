@@ -26,7 +26,7 @@ public class WorkingHoursController {
     }
 
     @GetMapping()
-    public List<WorkingHoursDTO> getByMonth(@RequestParam(value="month", required = false) String month) {
+    public List<WorkingHoursDTO> getByMonth(@RequestParam(value = "month", required = false) String month) {
         if (month != null) {
             WorkingHoursDTO dto = service.getByMonth(month);
             WorkingHoursDTO[] arr = {dto};

@@ -8,7 +8,6 @@ import lombok.Setter;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.sql.Date;
-import java.time.LocalDate;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,7 +19,7 @@ public class InvoiceDto implements Serializable {
     private Long issuer;
     private Long invoiceUser;
     private Long customer;
-//    private LocalDate created;
+    //    private LocalDate created;
     private Date due;
     private Date executed;
     private BigDecimal subtotal;

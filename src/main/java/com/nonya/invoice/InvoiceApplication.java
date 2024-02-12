@@ -14,18 +14,19 @@ public class InvoiceApplication {
 //		return new ModelMapper();
 //	}
 
-	@Bean
-	public WebMvcConfigurer corsConfigurer() {
-		return new WebMvcConfigurer() {
-			@Override
-			public void addCorsMappings(CorsRegistry registry) {
-				registry.addMapping("/**").allowedOrigins("http://localhost:3000", "http://localhost:4200");
+    public static void main(String[] args) {
+        SpringApplication.run(InvoiceApplication.class, args);
+    }
 
-			}
-		};
-	}
-	public static void main(String[] args) {
-		SpringApplication.run(InvoiceApplication.class, args);
-	}
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                registry.addMapping("/**").allowedOrigins("http://localhost:3000", "http://localhost:4200");
+
+            }
+        };
+    }
 
 }

@@ -10,14 +10,13 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 // Other imports remain the same
 public class CustomOrganizationFilter extends OncePerRequestFilter {
-
 
 
     @Override

@@ -1,13 +1,11 @@
 package com.nonya.invoice.mapper;
 
-import com.nonya.invoice.dao.entity.Organization;
 import com.nonya.invoice.dao.entity.UserSettings;
 import com.nonya.invoice.dto.UserSettingsDto;
 import com.nonya.invoice.dto.UserSettingsRequestDto;
 import com.nonya.invoice.dto.UserSettingsRequestDtoOne;
 import com.nonya.invoice.service.OrganizationService;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 
 //@Mapper
 //public interface UserSettingsMapper extends EntityMapper<UserSettingsDto, UserSettings> {
@@ -34,8 +32,11 @@ import org.mapstruct.Mapping;
 //}
 public interface UserSettingsMapper extends EntityMapper<UserSettingsDto, UserSettings> {
     UserSettingsDto toDto(UserSettingsRequestDto requestDto);
+
     UserSettings toEntity(UserSettingsRequestDto requestDto);
+
     UserSettings toEntity(UserSettingsRequestDtoOne requestDtoOne);
+
     UserSettingsRequestDto toRequestDto(UserSettingsDto dto);
 //    UserSettingsRequestDto toRequestDto(UserSettingsDto dto);
 }

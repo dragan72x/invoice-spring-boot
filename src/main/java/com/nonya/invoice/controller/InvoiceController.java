@@ -35,18 +35,18 @@ public class InvoiceController {
     @GetMapping()
     @CrossOrigin
     @Operation(
-        summary = "Get invoices",
-        description = "Get all invoices or filter them by state",
-        tags = {"Invoice"},
-        responses = {
-            @ApiResponse(description = "Success", responseCode = "200", content = @Content(mediaType = "application/json", schema = @Schema(implementation = InvoiceDto.class))),
-            @ApiResponse(description = "Not found", responseCode = "404", content = @Content),
-            @ApiResponse(description = "Internal error", responseCode = "500", content = @Content)
-        }
+            summary = "Get invoices",
+            description = "Get all invoices or filter them by state",
+            tags = {"Invoice"},
+            responses = {
+                    @ApiResponse(description = "Success", responseCode = "200", content = @Content(mediaType = "application/json", schema = @Schema(implementation = InvoiceDto.class))),
+                    @ApiResponse(description = "Not found", responseCode = "404", content = @Content),
+                    @ApiResponse(description = "Internal error", responseCode = "500", content = @Content)
+            }
     )
     public List<InvoiceDto> getByFilter(
-        @Parameter(in = ParameterIn.QUERY, description = "Gets invoices by filter, no filter specified ==> get all invoices, latest ==> newest invoice,", schema = @Schema(name = "state", required = false, defaultValue = "", allowableValues = {"latest", ""}))
-        @RequestParam(value = "state", required = false) String state) {
+            @Parameter(in = ParameterIn.QUERY, description = "Gets invoices by filter, no filter specified ==> get all invoices, latest ==> newest invoice,", schema = @Schema(name = "state", required = false, defaultValue = "", allowableValues = {"latest", ""}))
+            @RequestParam(value = "state", required = false) String state) {
         System.out.print(" ");
         if (state == null) {
             return invoiceService.getAll();

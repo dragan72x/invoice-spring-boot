@@ -14,5 +14,5 @@ import java.util.List;
 @Getter
 public class UserSettingsResponseDto {
     @JsonProperty("userSettings")
-    private List<UserSettingsDto> userSettingsDto ;
+    private List<UserSettingsDto> userSettingsDto;
 }

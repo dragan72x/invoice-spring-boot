@@ -1,6 +1,5 @@
 package com.nonya.invoice.dto;
 
-import com.nonya.invoice.dao.entity.InvoiceUser;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

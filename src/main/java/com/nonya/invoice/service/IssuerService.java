@@ -34,7 +34,7 @@ public class IssuerService {
 //    }
 
     public IssuerDto get(Long id) {
-        Optional<Issuer> op =  repository.findById(id);
+        Optional<Issuer> op = repository.findById(id);
 
         if (op.isPresent()) {
             IssuerMapper mapper = Mappers.getMapper(IssuerMapper.class);

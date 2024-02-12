@@ -12,7 +12,7 @@ import java.io.Serializable;
 @Setter
 @Getter
 public class IssuerRequestDto implements Serializable {
-//    private Long id;
+    //    private Long id;
 //    private Long issuer;
 //    private Long customer;
 //    private Date created;

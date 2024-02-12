@@ -22,6 +22,7 @@ public class ContractController {
     public List<ContractDto> get() {
         return service.getAll();
     }
+
     @GetMapping("/{id}")
     public ContractDto getById(@PathVariable("id") Long id) {
         return service.getById(id);

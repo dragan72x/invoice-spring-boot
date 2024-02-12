@@ -13,7 +13,7 @@ public class InvoiceUserDTO {
     private Long id;
     private String name;
     private String email;
-//    private Long org;
+    //    private Long org;
     private OrganizationDTO org;
     private Boolean enabled;
 }

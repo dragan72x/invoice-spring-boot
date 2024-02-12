@@ -1,17 +1,15 @@
 package com.nonya.invoice.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.nonya.invoice.dao.entity.Contract;
 import com.nonya.invoice.dao.entity.InvoiceUser;
 import com.nonya.invoice.dao.entity.Organization;
 import com.nonya.invoice.dao.entity.UserSettings;
-import com.nonya.invoice.dao.repository.ContractRepository;
 import com.nonya.invoice.dao.repository.InvoiceUserRepository;
 import com.nonya.invoice.dao.repository.OrganizationRepository;
 import com.nonya.invoice.dao.repository.UserSettingsRepository;
-import com.nonya.invoice.dto.*;
-import com.nonya.invoice.mapper.ContractMapper;
-import com.nonya.invoice.mapper.IssuerMapper;
+import com.nonya.invoice.dto.UserSettingsDto;
+import com.nonya.invoice.dto.UserSettingsRequestDto;
+import com.nonya.invoice.dto.UserSettingsRequestDtoOne;
+import com.nonya.invoice.dto.UserSettingsResponseDto;
 import com.nonya.invoice.mapper.UserSettingsMapper;
 import jakarta.transaction.Transactional;
 import org.mapstruct.factory.Mappers;
@@ -19,12 +17,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -55,7 +50,8 @@ public class UserSettingsService {
         List<UserSettingsDto> list = mapper.toDto(userSettings);
         return new UserSettingsResponseDto(list);
     }
-//    public UserSettingsResponseDto getAllByOrgIdAndUsername(String orgName, String userName) throws JsonProcessingException {
+
+    //    public UserSettingsResponseDto getAllByOrgIdAndUsername(String orgName, String userName) throws JsonProcessingException {
 //        List<UserSettings> userSettings = repository.findByInvoiceUserNameAndOrgName(userName, orgName);
 //        UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
 //        List<UserSettingsDto> list = mapper.toDto(userSettings);
@@ -65,11 +61,11 @@ public class UserSettingsService {
 //    }
     public Map<String, UserSettingsDto> getAll() {
 
-        ArrayList<UserSettings> userSettings =  (ArrayList<UserSettings>) repository.findAll();
+        ArrayList<UserSettings> userSettings = (ArrayList<UserSettings>) repository.findAll();
         UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
         List<UserSettingsDto> list = mapper.toDto(userSettings);
         Map<String, UserSettingsDto> map =
-            list.stream().collect(Collectors.toMap(UserSettingsDto::getKey, item -> item));
+                list.stream().collect(Collectors.toMap(UserSettingsDto::getKey, item -> item));
         return map;
 //        Set<String> set = new HashSet<>(Arrays.stream(list).collect(Collectors.toSet()));
 //        Set<String> set = new HashSet<>(list.stream().collect(Collectors.toSet()));
@@ -79,7 +75,7 @@ public class UserSettingsService {
     }
 
     public UserSettingsDto getById(long id) {
-        Optional<UserSettings> op =  repository.findById(id);
+        Optional<UserSettings> op = repository.findById(id);
         if (op.isPresent()) {
             UserSettingsMapper mapper = Mappers.getMapper(UserSettingsMapper.class);
             return mapper.toDto(op.get());

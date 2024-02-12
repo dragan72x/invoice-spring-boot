@@ -1,9 +1,10 @@
 package com.nonya.invoice.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.nonya.invoice.dto.*;
+import com.nonya.invoice.dto.UserSettingsDto;
+import com.nonya.invoice.dto.UserSettingsRequestDto;
+import com.nonya.invoice.dto.UserSettingsRequestDtoOne;
+import com.nonya.invoice.dto.UserSettingsResponseDto;
 import com.nonya.invoice.jwt.CustomJwt;
-import com.nonya.invoice.service.ContractService;
 import com.nonya.invoice.service.UserSettingsService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,11 +13,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
-
-import java.util.List;
-import java.util.Map;
 
 @RestController()
 @RequestMapping("/orgs/{org}/settings")
@@ -31,7 +34,7 @@ public class SettingsController {
 //        if (authentication == null || !(authentication.getPrincipal() instanceof CustomJwt)) {
 //            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
 //        }
-        if (authentication == null ) {
+        if (authentication == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
         }
         var jwt = (CustomJwt) SecurityContextHolder.getContext().getAuthentication();
@@ -39,7 +42,8 @@ public class SettingsController {
         UserSettingsResponseDto response = service.getAllByOrgIdAndUsername(org, username); // Pass orgId and username to service
         return ResponseEntity.ok(response);
     }
-//    @GetMapping("")
+
+    //    @GetMapping("")
 //    public UserSettingsResponseDto get(@PathVariable("org") String orgName) throws JsonProcessingException {
 //        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 //        if (authentication == null || !(authentication.getPrincipal() instanceof CustomJwt)) {
@@ -67,6 +71,7 @@ public class SettingsController {
         System.out.print(userSettingsRequestDtoOne);
         service.save(userSettingsRequestDtoOne, org);
     }
+
     @PostMapping(value = "/bulk", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
     public void add(@RequestBody UserSettingsRequestDto requestModel) {
         System.out.print(" ");

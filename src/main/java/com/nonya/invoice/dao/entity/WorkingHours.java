@@ -7,6 +7,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 import java.io.Serializable;
+
 @Data
 @Entity
 @Table(name = "working_hours")

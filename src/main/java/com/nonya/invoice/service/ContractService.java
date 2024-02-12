@@ -18,13 +18,13 @@ public class ContractService {
     ContractRepository repository;
 
     public List<ContractDto> getAll() {
-        ArrayList<Contract> contracts =  (ArrayList<Contract>) repository.findAll();
+        ArrayList<Contract> contracts = (ArrayList<Contract>) repository.findAll();
         ContractMapper mapper = Mappers.getMapper(ContractMapper.class);
         return mapper.toDto(contracts);
     }
 
     public ContractDto getById(long id) {
-        Optional<Contract> op =  repository.findById(id);
+        Optional<Contract> op = repository.findById(id);
         if (op.isPresent()) {
             ContractMapper mapper = Mappers.getMapper(ContractMapper.class);
             return mapper.toDto(op.get());
@@ -33,7 +33,7 @@ public class ContractService {
     }
 
     public ContractDto getLatest(long id) {
-        Optional<Contract> op =  repository.findById(id);
+        Optional<Contract> op = repository.findById(id);
         if (op.isPresent()) {
             ContractMapper mapper = Mappers.getMapper(ContractMapper.class);
             return mapper.toDto(op.get());
