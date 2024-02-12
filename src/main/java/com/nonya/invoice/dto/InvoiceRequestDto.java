@@ -37,7 +37,7 @@ public class InvoiceRequestDto {
     private IssuerDto issuerDto;
 
     @JsonProperty("invoiceItems")
-    private InvoiceItemDTO invoiceItems[];
+    private InvoiceItemDTO[] invoiceItems;
 
     @JsonProperty("subtotal")
     private BigDecimal subtotal;

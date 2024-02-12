@@ -12,5 +12,5 @@ import lombok.Setter;
 @Getter
 public class UserSettingsRequestDto {
     @JsonProperty("userSettings")
-    private UserSettingsDto userSettingsDto[];
+    private UserSettingsDto[] userSettingsDto;
 }

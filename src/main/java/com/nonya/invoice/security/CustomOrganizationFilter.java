@@ -24,8 +24,7 @@ public class CustomOrganizationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication != null && authentication.getPrincipal() instanceof Jwt) {
-            Jwt jwt = (Jwt) authentication.getPrincipal();
+        if (authentication != null && authentication.getPrincipal() instanceof Jwt jwt) {
             List<String> userGroups = (List<String>) jwt.getClaims().getOrDefault("groups", List.of());
             userGroups = userGroups.stream()
                     .map(s -> s.replaceFirst("^/", ""))
@@ -37,7 +36,7 @@ public class CustomOrganizationFilter extends OncePerRequestFilter {
             if (parts.length > 2) { // Adjusted to index 2 if orgId is the third segment
                 String orgIdEncoded = parts[2]; // Assuming orgId is the third segment
                 // Decode the orgId
-                String orgId = URLDecoder.decode(orgIdEncoded, StandardCharsets.UTF_8.name());
+                String orgId = URLDecoder.decode(orgIdEncoded, StandardCharsets.UTF_8);
 
                 if (!userGroups.contains(orgId)) {
                     response.sendError(HttpServletResponse.SC_FORBIDDEN, "Access Denied");

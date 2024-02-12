@@ -43,7 +43,7 @@ public class InvoiceService {
     }
 
     public InvoiceDto getLatest() {
-        Invoice invoices = (Invoice) invoiceRepository.findTopByOrderByIdDesc();
+        Invoice invoices = invoiceRepository.findTopByOrderByIdDesc();
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
         return mapper.toDto(invoices);
     }
