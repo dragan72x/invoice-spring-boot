@@ -1,4 +1,4 @@
--- insert dfault values
+-- insert default values
 
 -- Inserting organizations
 INSERT INTO organization (name) VALUES ('Nonyatech AB');

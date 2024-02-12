@@ -26,7 +26,7 @@ public class SettingsController {
     UserSettingsService service;
 
     @GetMapping("")
-    public ResponseEntity<UserSettingsResponseDto> getSettings(@PathVariable("org") String orgName) {
+    public ResponseEntity<UserSettingsResponseDto> getSettings(@PathVariable("org") String org) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 //        if (authentication == null || !(authentication.getPrincipal() instanceof CustomJwt)) {
 //            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
@@ -36,7 +36,7 @@ public class SettingsController {
         }
         var jwt = (CustomJwt) SecurityContextHolder.getContext().getAuthentication();
         String username = jwt.getUserName(); // Extract the username
-        UserSettingsResponseDto response = service.getAllByOrgIdAndUsername(orgName, username); // Pass orgId and username to service
+        UserSettingsResponseDto response = service.getAllByOrgIdAndUsername(org, username); // Pass orgId and username to service
         return ResponseEntity.ok(response);
     }
 //    @GetMapping("")
@@ -62,10 +62,10 @@ public class SettingsController {
     }
 
     @PostMapping(consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
-    public void addOne(@RequestBody UserSettingsRequestDtoOne userSettingsRequestDtoOne) {
+    public void addOne(@PathVariable("org") String org, @RequestBody UserSettingsRequestDtoOne userSettingsRequestDtoOne) {
         System.out.print(" ");
         System.out.print(userSettingsRequestDtoOne);
-        service.save(userSettingsRequestDtoOne);
+        service.save(userSettingsRequestDtoOne, org);
     }
     @PostMapping(value = "/bulk", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
     public void add(@RequestBody UserSettingsRequestDto requestModel) {

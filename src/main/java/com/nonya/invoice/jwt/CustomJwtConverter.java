@@ -21,12 +21,23 @@ public class CustomJwtConverter implements Converter<Jwt, CustomJwt> {
         // Extract claims and authorities as neededd4
         Collection<GrantedAuthority> authorities = extractAuthorities(jwt);
 
-        Collection<GrantedAuthority> roleAuth = extractAuth(jwt);
+//        Collection<GrantedAuthority> roleAuth = extractAuth(jwt);
         // You can also map other information from the Jwt to the custom token
         var customJwt = new CustomJwt(jwt, authorities);
         customJwt.setFirstname(jwt.getClaimAsString("given_name"));
         customJwt.setLastname(jwt.getClaimAsString("family_name"));
         customJwt.setUserName(jwt.getClaimAsString("preferred_username"));
+
+        List<String> groups = jwt.getClaim("groups");
+
+        if (groups != null) {
+            String cleanedGroups = groups.stream()
+                    .map(group -> group.replace("/", "")) // Remove slashes from each group
+                    .collect(Collectors.joining(", ")); // Join them with a comma or any delimiter you prefer
+
+            customJwt.setOrg(cleanedGroups);
+        }
+
         return customJwt;
     }
 
@@ -44,32 +55,76 @@ public class CustomJwtConverter implements Converter<Jwt, CustomJwt> {
             }
         }
 
-        return authorities;
-    }
-
-    public Collection<GrantedAuthority> extractAuth(Jwt jwt) {
-        Set<GrantedAuthority> grantedAuthorities = new HashSet<>();
-
         // Extracting roles from resource_access
         Map<String, Object> resourceAccess = jwt.getClaimAsMap("resource_access");
-        if (resourceAccess.containsKey("invoice-client")) {
+        if (resourceAccess != null && resourceAccess.containsKey("invoice-client")) {
             Map<String, Object> invoiceClient = (Map<String, Object>) resourceAccess.get("invoice-client");
             List<String> roles = (List<String>) invoiceClient.get("roles");
             if (roles != null) {
-                grantedAuthorities.addAll(roles.stream()
-                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
-                    .collect(Collectors.toSet()));
+                authorities.addAll(roles.stream()
+                        .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
+                        .collect(Collectors.toList())); // Collecting as List
             }
         }
 
         // Extracting groups
         List<String> groups = jwt.getClaim("groups");
         if (groups != null) {
-            grantedAuthorities.addAll(groups.stream()
-                .map(group -> new SimpleGrantedAuthority("GROUP_" + group.toUpperCase()))
-                .collect(Collectors.toSet()));
+            authorities.addAll(groups.stream()
+                    .map(group -> new SimpleGrantedAuthority("GROUP_" + group.toUpperCase()))
+                    .collect(Collectors.toList())); // Collecting as List
         }
 
-        return grantedAuthorities;
+        return authorities;
     }
+//    public Collection<GrantedAuthority> extractAuth(Jwt jwt) {
+//        List<GrantedAuthority> authorities = new ArrayList<>();
+//
+//        // Extracting roles from resource_access
+//        Map<String, Object> resourceAccess = jwt.getClaimAsMap("resource_access");
+//        if (resourceAccess != null && resourceAccess.containsKey("invoice-client")) {
+//            Map<String, Object> invoiceClient = (Map<String, Object>) resourceAccess.get("invoice-client");
+//            List<String> roles = (List<String>) invoiceClient.get("roles");
+//            if (roles != null) {
+//                authorities.addAll(roles.stream()
+//                        .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
+//                        .collect(Collectors.toList())); // Collecting as List
+//            }
+//        }
+//
+//        // Extracting groups
+//        List<String> groups = jwt.getClaim("groups");
+//        if (groups != null) {
+//            authorities.addAll(groups.stream()
+//                    .map(group -> new SimpleGrantedAuthority("GROUP_" + group.toUpperCase()))
+//                    .collect(Collectors.toList())); // Collecting as List
+//        }
+//
+//        return authorities;
+//    }
+//    public Collection<GrantedAuthority> extractAuth(Jwt jwt) {
+//        Set<GrantedAuthority> grantedAuthorities = new HashSet<>();
+//
+//        // Extracting roles from resource_access
+//        Map<String, Object> resourceAccess = jwt.getClaimAsMap("resource_access");
+//        if (resourceAccess.containsKey("invoice-client")) {
+//            Map<String, Object> invoiceClient = (Map<String, Object>) resourceAccess.get("invoice-client");
+//            List<String> roles = (List<String>) invoiceClient.get("roles");
+//            if (roles != null) {
+//                grantedAuthorities.addAll(roles.stream()
+//                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
+//                    .collect(Collectors.toSet()));
+//            }
+//        }
+//
+//        // Extracting groups
+//        List<String> groups = jwt.getClaim("groups");
+//        if (groups != null) {
+//            grantedAuthorities.addAll(groups.stream()
+//                .map(group -> new SimpleGrantedAuthority("GROUP_" + group.toUpperCase()))
+//                .collect(Collectors.toSet()));
+//        }
+//
+//        return grantedAuthorities;
+//    }
 }

@@ -42,7 +42,6 @@ public class UserSettings {
     @JoinColumn(name = "org")
     private Organization org;
 
-
     @Column(name = "key")
     private String key;
 
