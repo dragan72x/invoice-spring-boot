@@ -13,6 +13,7 @@ import java.sql.Date;
 public class CustomerDto {
     private Long id;
     private String name;
+    private String vat;
     private String address;
     private String address2;
     private String zip;

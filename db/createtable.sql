@@ -2,7 +2,8 @@
 create tablE organization
 (
     id   SERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL UNIQUE
+    name VARCHAR(100) NOT NULL UNIQUE,
+    vat VARCHAR(100) NOT NULL UNIQUE
 );
 
 -- the one who handles the invoice, with corect permissions
@@ -59,6 +60,7 @@ create table customer
     id         bigserial primary key,
     org        bigint references organization,
     name       varchar(255),
+    vat        VARCHAR(100) NOT NULL,
     address    varchar(255),
     address2   varchar(255),
     zip        varchar(255),

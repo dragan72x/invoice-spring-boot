@@ -9,6 +9,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -59,5 +61,10 @@ public class Customer implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "org")
     private Organization org;
+
+    @Size(max = 100)
+    @NotNull
+    @Column(name = "vat", nullable = false, length = 100)
+    private String vat;
 
 }

@@ -1,8 +1,13 @@
 -- insert default values
 
+-- -- Inserting organizations
+-- INSERT INTO organization (name) VALUES ('Nonyatech AB');
+-- INSERT INTO organization (name) VALUES ('Xpertico AB');
+
 -- Inserting organizations
-INSERT INTO organization (name) VALUES ('Nonyatech AB');
-INSERT INTO organization (name) VALUES ('Xpertico AB');
+INSERT INTO organization (name, vat) VALUES ('Nonyatech AB', '559116-7084');
+INSERT INTO organization (name, vat) VALUES ('Xpertico AB',  '556656-8545');
+
 
 -- Inserting some example roles
 INSERT INTO role (name) VALUES ('Admin');
@@ -25,11 +30,11 @@ insert into public.issuer(org, invoice_user,companyname, vatnumber, name, addres
 values (2, 2,'Xpertico AB','559116-7084','Xpert Xpertico','Glasförgyllaren 70','24535', 'Staffanstorp','Sweden','xpert@xpertico.com','+46(0)706643942','www.xpertico.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Xper Xpertico',true);
 
 
-insert into customer(org,name, address, address2, zip, city, state, country, reference, is_default)
-values (1, 'Formatika AB', 'Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', false );
+insert into customer(org,name, vat, address, address2, zip, city, state, country, reference, is_default)
+values (1, 'Formatika AB', '559217-0160','Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', false );
 
-insert into customer(org,name, address, address2, zip, city, state, country, reference, is_default)
-values (1, 'Cyberway', 'Malmö Dockan 23','', '225 64', 'Malmö','Skåne','Sverige','Dragan Jonikic', true );
+insert into customer(org,name, vat, address, address2, zip, city, state, country, reference, is_default)
+values (1, 'Cyberway', '559465-6547', 'Malmö Dockan 23','', '225 64', 'Malmö','Skåne','Sverige','Dragan Jonikic', true );
 
 insert into reference_user(name, email, org)
 values ('Dragan Jonikic', 'dragan@nonyatech.com', 1);
