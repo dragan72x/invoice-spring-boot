@@ -61,10 +61,15 @@ insert into  contract(customer, reference_user, org, rate, is_default, valid_fro
 VALUES (1,1, 1, 800, false, '2023-06-27', '2023-12-26', 'Så fort slutkunden betalar');
 
 insert into contract(customer, reference_user, org, rate, is_default, valid_from, completed, payment_term)
-VALUES (1,1, 1, 850, true, '2024-01-01', '2024-07-26', 'Så fort slutkunden betalar');
+VALUES (1,1, 1, 850, false, '2024-01-01', '2024-07-26', 'Så fort slutkunden betalar');
 
 insert into contract(customer, reference_user, org, rate, is_default, valid_from, completed, payment_term)
 VALUES (1,2, 1, 850, true, '2024-02-01', '2024-08-26', '60 dagar');
+
+
+insert into contract(customer, reference_user, org, rate, is_default, valid_from, completed, payment_term)
+VALUES (2,1, 1, 850, true, '2024-02-16', '2025-08-26', '60 dagar');
+
 
 -- insert into contract (rate, is_default, customer,  valid_from)
 -- values (850, true, 2, '2024-05-01');
@@ -93,6 +98,8 @@ INSERT INTO public.user_settings(invoice_user, org,key, value)
 VALUES (1,1, 'DEFAULT_INVOICE_NBR',  '18264');
 INSERT INTO public.user_settings(invoice_user, org,key, value)
 VALUES (1,1, 'INVOICE_INITIATED',  'false');
+INSERT INTO public.user_settings(invoice_user, org,key, value)
+VALUES (1,1, 'ACTIVE_CUSTOMER',  'Cyberway');
 
 INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
 VALUES (18264, 1, 1, 1, 1, 1);
