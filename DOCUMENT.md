@@ -1,5 +1,6 @@
 
-
+TODO:
+You have to register an customer first before you can start using it  - implement this
 
 # Logging
 Logback is default logging for Springboot. To configure it we created the file

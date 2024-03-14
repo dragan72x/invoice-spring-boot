@@ -6,7 +6,7 @@ create tablE organization
     vat VARCHAR(100) NOT NULL UNIQUE
 );
 
--- the one who handles the invoice, with corect permissions
+-- the one who handles the invoice, with correct permissions
 create table invoice_user
 (
     id      bigserial primary key,

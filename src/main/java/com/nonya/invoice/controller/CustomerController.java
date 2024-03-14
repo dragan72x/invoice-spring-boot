@@ -27,7 +27,7 @@ public class CustomerController {
     CustomerService customerService;
 
     @GetMapping("/")
-    public List<CustomerDto> getAll() {
+    public List<CustomerDto> getAll(@PathVariable("org") String org) {
         return customerService.getAll();
     }
 

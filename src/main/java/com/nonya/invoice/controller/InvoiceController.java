@@ -2,6 +2,7 @@ package com.nonya.invoice.controller;
 
 import com.nonya.invoice.dto.InvoiceDto;
 import com.nonya.invoice.dto.InvoiceRequestDto;
+import com.nonya.invoice.jwt.CustomJwt;
 import com.nonya.invoice.service.InvoiceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -11,19 +12,24 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Arrays;
 import java.util.List;
 
-@RequestMapping("/orgs/{orgId}/invoices")
+@RequestMapping("/orgs/{org}/invoices")
 @RestController
 @Slf4j
 @CrossOrigin
@@ -44,14 +50,25 @@ public class InvoiceController {
                     @ApiResponse(description = "Internal error", responseCode = "500", content = @Content)
             }
     )
+
     public List<InvoiceDto> getByFilter(
             @Parameter(in = ParameterIn.QUERY, description = "Gets invoices by filter, no filter specified ==> get all invoices, latest ==> newest invoice,", schema = @Schema(name = "state", required = false, defaultValue = "", allowableValues = {"latest", ""}))
-            @RequestParam(value = "state", required = false) String state) {
+            @PathVariable("org") String org,
+            @RequestParam(value = "state", required = false) String state
+            ) {
         System.out.print(" ");
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
+        }
+//        var jwt = (CustomJwt) SecurityContextHolder.getContext().getAuthentication();
+//        String username = jwt.getUserName(); // Extract the username
+
         if (state == null) {
             return invoiceService.getAll();
         } else {
-            InvoiceDto dto = invoiceService.getLatest();
+//            String org = "test";
+            InvoiceDto dto = invoiceService.getLatest(org);
             InvoiceDto[] arr = {dto};
             return Arrays.stream(arr).toList();
         }
