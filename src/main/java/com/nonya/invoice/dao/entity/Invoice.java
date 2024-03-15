@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
+import org.hibernate.annotations.Generated;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -44,6 +45,7 @@ public class Invoice implements Serializable {
     @Column(name = "customer")
     private Long customer;
 
+    @Generated
     @Column(name = "created")
     private LocalDate created;
 

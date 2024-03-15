@@ -149,8 +149,9 @@ INSERT INTO user_organization_mapping (invoice_user, org, issuer, role) VALUES (
 -- INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (2, 2, 1, 4); -- user2 is an Approver in Company B
 
 
-INSERT INTO invoice(nbr, org, issuer,invoice_user, customer, subtotal, vat, total)
-VALUES (18264, 1, 1, 1, 1, 1, 1, 1);
+INSERT INTO invoice(nbr, org, issuer,invoice_user, customer,due, executed, subtotal, vat, total)
+VALUES (18264, 1, 1, 1, 1,'2024-04-15','2024-03-15', 0, 0, 0);
 
-INSERT INTO invoice(nbr, org, issuer,invoice_user, customer, subtotal, vat, total)
-VALUES (11264, 2, 2, 2, 2, 2, 2, 2);
+
+INSERT INTO invoice(nbr, org, issuer,invoice_user, customer, due, executed, subtotal, vat, total)
+VALUES (11264, 2, 2, 2, 2, '2023-04-15','2023-03-15', 0, 0, 0);
