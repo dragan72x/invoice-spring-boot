@@ -136,7 +136,8 @@ create table invoice
     executed     date,
     subtotal     decimal,
     vat          decimal,
-    total        decimal
+    total        decimal,
+    CONSTRAINT unique_org_nbr UNIQUE (org, nbr)
 );
 
 create table invoice_item

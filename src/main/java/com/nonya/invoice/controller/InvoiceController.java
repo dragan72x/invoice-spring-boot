@@ -86,10 +86,10 @@ public class InvoiceController {
         invoiceService.saveInvoice(requestModel);
     }
 
-    @PostMapping(value="save2", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
-    public void save2(@RequestBody InvoiceRequestDto requestModel) {
-        System.out.print(" ");
-        System.out.print(requestModel);
-        invoiceService.saveInvoice(requestModel);
-    }
+//    @PostMapping(value="save2", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+//    public void save2(@RequestBody InvoiceRequestDto requestModel) {
+//        System.out.print(" ");
+//        System.out.print(requestModel);
+//        invoiceService.saveInvoice(requestModel);
+//    }
 }

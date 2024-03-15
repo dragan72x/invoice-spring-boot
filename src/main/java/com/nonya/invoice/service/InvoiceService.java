@@ -64,7 +64,8 @@ public class InvoiceService {
     //todo use builder
     @Transactional
     public void saveInvoice(InvoiceRequestDto invoiceRequestDto) {
-        Invoice latestInvoice = invoiceRepository.findTopByOrderByIdDesc();
+//        Invoice latestInvoice = invoiceRepository.findTopByOrderByIdDesc();
+        Invoice latestInvoice = invoiceRepository.findTopByOrgOrderByNbrDesc(invoiceRequestDto.getOrg());
         long invoiceNumber = latestInvoice.getNbr() + 1;
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
 
