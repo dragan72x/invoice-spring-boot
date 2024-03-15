@@ -34,6 +34,13 @@ public class Issuer implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "org")
+//    private Organization org;
+
+    @Column(name = "org")
+    private Long org;
+
     @Column(name = "invoice_user")
     private Long invoiceUser;
 
@@ -97,8 +104,7 @@ public class Issuer implements Serializable {
     @Column(name = "created")
     private LocalDate created;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "org")
-    private Organization org;
+
+
 
 }

@@ -26,7 +26,8 @@ public class IssuerController {
 
     @GetMapping("/{id}")
     public IssuerDto get(@PathVariable("id") Long id) {
-        return issuerService.get(id);
+        var hej =  issuerService.get(id);
+        return hej;
     }
 }
 

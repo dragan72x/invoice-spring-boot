@@ -9,6 +9,7 @@ import java.time.LocalDate;
 @Getter
 public class IssuerDto {
     private Long id;
+    private Long org;
     private Long invoiceUser;
     private Long customer;
     private String companyname;

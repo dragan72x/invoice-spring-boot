@@ -28,6 +28,10 @@ public class Invoice implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+//    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "org")
+    private Long org;
+
     @Column(name = "nbr", nullable = false)
     private Long nbr;
 
@@ -57,9 +61,4 @@ public class Invoice implements Serializable {
 
     @Column(name = "total")
     private BigDecimal total;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "org")
-    private Organization org;
-
 }

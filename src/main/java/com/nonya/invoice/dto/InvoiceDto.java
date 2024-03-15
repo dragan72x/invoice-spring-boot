@@ -16,9 +16,11 @@ import java.sql.Date;
 public class InvoiceDto implements Serializable {
     private Long id;
     private Long nbr;
+    private Long org;
     private Long issuer;
-    private Long invoiceUser;
     private Long customer;
+    private Long invoiceUser;
+    private Long contractId;
     //    private LocalDate created;
     private Date due;
     private Date executed;

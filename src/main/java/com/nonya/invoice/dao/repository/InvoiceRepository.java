@@ -12,5 +12,9 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long>, JpaSpec
     Invoice findTopByOrderByIdDesc();
 
     @Query("SELECT i FROM Invoice i WHERE i.org = :orgId ORDER BY i.id DESC")
-    Invoice findTopByOrgOrderByIdDesc(@Param("orgId") Organization orgId);
+    Invoice findTopByOrgOrderByIdDesc(@Param("orgId") Long orgId);
+
+
+    @Query("SELECT i FROM Invoice i WHERE i.org = :orgNumber AND i.nbr = (SELECT MAX(in.nbr) FROM Invoice in WHERE in.org = :orgNumber)")
+    Invoice findTopByOrgOrderByNbrDesc(Long orgNumber);
 }

@@ -55,7 +55,8 @@ public class InvoiceService {
         if (opOrg.isPresent()) {
             org = opOrg.get();
         }
-        Invoice invoices = invoiceRepository.findTopByOrgOrderByIdDesc(org);
+//        Invoice invoices = invoiceRepository.findTopByOrgOrderByIdDesc(org.getId());
+        Invoice invoices = invoiceRepository.findTopByOrgOrderByNbrDesc(org.getId());
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
         return mapper.toDto(invoices);
     }
@@ -68,10 +69,12 @@ public class InvoiceService {
         InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
 
         InvoiceDto invoiceDto = new InvoiceDto();
-        invoiceDto.setCustomer(invoiceRequestDto.getCustomerDto().getId());
-        invoiceDto.setIssuer(invoiceRequestDto.getIssuerDto().getId());
+        invoiceDto.setOrg(invoiceRequestDto.getOrg());
+        invoiceDto.setCustomer(invoiceRequestDto.getCustomerId());
+        invoiceDto.setIssuer(invoiceRequestDto.getIssuerId());
+        invoiceDto.setInvoiceUser(invoiceRequestDto.getInvoiceUser());
         invoiceDto.setDue(invoiceRequestDto.getDue());
-        invoiceDto.setExecuted(invoiceRequestDto.getExecuted());
+        invoiceDto.setExecuted(invoiceRequestDto.getPerformed());
 //        invoiceDto.setCreated(invoiceRequestDto.getCreated());
         invoiceDto.setSubtotal(invoiceRequestDto.getSubtotal());
         //todo: verify that the calculation are correct done. By calculating your self

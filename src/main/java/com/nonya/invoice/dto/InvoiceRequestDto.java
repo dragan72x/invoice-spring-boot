@@ -9,8 +9,6 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.sql.Date;
 
-//import java.util.Date;
-
 @NoArgsConstructor
 @AllArgsConstructor
 @Setter
@@ -18,36 +16,38 @@ import java.sql.Date;
 public class InvoiceRequestDto {
     private Long id;
 
-//    @JsonProperty("invoiceDate")
-//    private LocalDate created;
+    @JsonProperty("org")
+    private long org;
 
-    @JsonProperty("invoiceDueDate")
+    @JsonProperty("issuerId")
+    private long issuerId;
+
+    @JsonProperty("customerId")
+    private long customerId;
+
+    @JsonProperty("contractId")
+    private long contractId;
+
+    @JsonProperty("invoiceUser")
+    private long invoiceUser;
+
+    @JsonProperty("due")
     private Date due;
 
-    @JsonProperty("executedDate")
-    private Date executed;
-
-    @JsonProperty("customer")
-    private CustomerDto customerDto;
-
-    @JsonProperty("contract")
-    private ContractDto contractDto;
-
-    @JsonProperty("issuer")
-    private IssuerDto issuerDto;
+    @JsonProperty("performed")
+    private Date performed;
 
     @JsonProperty("invoiceItems")
     private InvoiceItemDTO[] invoiceItems;
 
-    @JsonProperty("subtotal")
-    private BigDecimal subtotal;
-
     @JsonProperty("vat")
     private BigDecimal vat;
 
+    @JsonProperty("subtotal")
+    private BigDecimal subtotal;
+
     @JsonProperty("total")
     private BigDecimal total;
-
 //    "vat":31200
 //            "subtotal":124800
 //            "total":156000

@@ -2,7 +2,6 @@ package com.nonya.invoice.controller;
 
 import com.nonya.invoice.dto.InvoiceDto;
 import com.nonya.invoice.dto.InvoiceRequestDto;
-import com.nonya.invoice.jwt.CustomJwt;
 import com.nonya.invoice.service.InvoiceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -82,6 +81,13 @@ public class InvoiceController {
 
     @PostMapping(consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
     public void save(@RequestBody InvoiceRequestDto requestModel) {
+        System.out.print(" ");
+        System.out.print(requestModel);
+        invoiceService.saveInvoice(requestModel);
+    }
+
+    @PostMapping(value="save2", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+    public void save2(@RequestBody InvoiceRequestDto requestModel) {
         System.out.print(" ");
         System.out.print(requestModel);
         invoiceService.saveInvoice(requestModel);

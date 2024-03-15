@@ -120,7 +120,7 @@ create table contract
     valid_from         date not null,
     completed          date,
     payment_term       varchar(255),
-    created            date default CURRENT_DATE
+    created            date default (CURRENT_DATE)
 );
 
 create table invoice
