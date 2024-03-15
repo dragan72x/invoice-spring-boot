@@ -4,6 +4,7 @@ import com.nonya.invoice.dao.entity.Contract;
 import com.nonya.invoice.dao.entity.Customer;
 import com.nonya.invoice.dao.entity.InvoiceUser;
 import com.nonya.invoice.dao.entity.Organization;
+import com.nonya.invoice.dao.entity.UserSettings;
 import com.nonya.invoice.dao.repository.ContractRepository;
 import com.nonya.invoice.dao.repository.CustomerRepository;
 import com.nonya.invoice.dao.repository.InvoiceUserRepository;
@@ -67,8 +68,13 @@ public class CustomerService {
             invoiceUser = invoiceUserOp.get();
         }
 
-        userSettingsRepository.findByInvoiceUserIdAndOrgIdAndKey(org.getId(), invoiceUser.getId(), activeCustomer);
-        Optional<Customer> opCustomer = repository.findByDefaultFieldTrue();
+        Optional<UserSettings> opSettings = userSettingsRepository.findByInvoiceUserIdAndOrgIdAndKey(org.getId(), invoiceUser.getId(), activeCustomer);
+        UserSettings us = null;
+        if (opSettings.isPresent()) {
+            us = opSettings.get();
+        }
+//        Optional<Customer> opCustomer = repository.findByDefaultFieldTrue();
+        Optional<Customer> opCustomer = repository.findById(us.getInvoiceUser().getId());
         if (opCustomer.isPresent()) {
             CustomerMapper mapper = Mappers.getMapper(CustomerMapper.class);
             return mapper.toDto(opCustomer.get());

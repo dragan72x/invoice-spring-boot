@@ -10,4 +10,5 @@ public interface CustomerRepository extends JpaRepository<Customer, Long>, JpaSp
 //    Customer findOnByDefaultField();
 
     Optional<Customer> findByDefaultFieldTrue();
+//    Optional<Customer> findById();
 }

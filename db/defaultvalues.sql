@@ -30,11 +30,13 @@ insert into public.issuer(org, invoice_user,companyname, vatnumber, name, addres
 values (2, 2,'Xpertico AB','559116-7084','Xpert Xpertico','Glasförgyllaren 70','24535', 'Staffanstorp','Sweden','xpert@xpertico.com','+46(0)706643942','www.xpertico.com','5015-3741','123 102 46 37','8313-9', '524 283 738-2','Xper Xpertico',true);
 
 
-insert into customer(org,name, vat, address, address2, zip, city, state, country, reference, is_default)
-values (1, 'Formatika AB', '559217-0160','Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', false );
 
 insert into customer(org,name, vat, address, address2, zip, city, state, country, reference, is_default)
 values (1, 'Cyberway', '559465-6547', 'Malmö Dockan 23','', '225 64', 'Malmö','Skåne','Sverige','Dragan Jonikic', true );
+
+insert into customer(org,name, vat, address, address2, zip, city, state, country, reference, is_default)
+values (2, 'Formatika AB', '559217-0160','Västra skrävlingevägen 71 f','', '212 31', 'Malmö','Skåne','Sverige','Nada Nilsen', false );
+
 
 insert into reference_user(name, email, org)
 values ('Dragan Jonikic', 'dragan@nonyatech.com', 1);
@@ -101,8 +103,17 @@ VALUES (1,1, 'INVOICE_INITIATED',  'false');
 INSERT INTO public.user_settings(invoice_user, org,key, value)
 VALUES (1,1, 'ACTIVE_CUSTOMER',  'Cyberway');
 
-INSERT INTO invoice(nbr, issuer, customer, subtotal, vat, total)
-VALUES (18264, 1, 1, 1, 1, 1);
+
+INSERT INTO public.user_settings(invoice_user,org, key, value)
+VALUES (2, 2, 'DEFAULT_CUSTOMER',  '2');
+INSERT INTO public.user_settings(invoice_user, org,key, value)
+VALUES (2,2, 'ACTIVE_ISSUER',  '2');
+INSERT INTO public.user_settings(invoice_user, org,key, value)
+VALUES (2,2, 'DEFAULT_INVOICE_NBR',  '11264');
+INSERT INTO public.user_settings(invoice_user, org,key, value)
+VALUES (2,2, 'INVOICE_INITIATED',  'false');
+INSERT INTO public.user_settings(invoice_user, org,key, value)
+VALUES (2,2, 'ACTIVE_CUSTOMER',  'Cyberway');
 
 
 -- working hours
@@ -138,3 +149,8 @@ INSERT INTO user_organization_mapping (invoice_user, org, issuer, role) VALUES (
 -- INSERT INTO user_organization_mapping (user_id, organization_id, issuer_id, role_id) VALUES (2, 2, 1, 4); -- user2 is an Approver in Company B
 
 
+INSERT INTO invoice(nbr, org, issuer, customer, subtotal, vat, total)
+VALUES (18264, 1, 1, 1, 1, 1, 1);
+
+INSERT INTO invoice(nbr, org, issuer, customer, subtotal, vat, total)
+VALUES (11264, 2, 2, 2, 2, 2, 2);
