@@ -1,4 +1,4 @@
-package com.nonya.invoice.dto;
+package com.nonya.invoice.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

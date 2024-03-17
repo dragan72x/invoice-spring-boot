@@ -2,8 +2,7 @@ package com.nonya.invoice.mapper;
 
 import com.nonya.invoice.dao.entity.UserSettings;
 import com.nonya.invoice.dto.UserSettingsDto;
-import com.nonya.invoice.dto.UserSettingsRequestDto;
-import com.nonya.invoice.dto.UserSettingsRequestDtoOne;
+import com.nonya.invoice.dto.request.UserSettingsRequestDto;
 import com.nonya.invoice.service.OrganizationService;
 import org.mapstruct.Mapper;
 

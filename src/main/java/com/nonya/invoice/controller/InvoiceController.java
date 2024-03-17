@@ -1,7 +1,9 @@
 package com.nonya.invoice.controller;
 
 import com.nonya.invoice.dto.InvoiceDto;
-import com.nonya.invoice.dto.InvoiceRequestDto;
+import com.nonya.invoice.dto.request.InvoiceRequestDto;
+import com.nonya.invoice.dto.response.TemplateResponseDto;
+import com.nonya.invoice.jwt.CustomJwt;
 import com.nonya.invoice.service.InvoiceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -36,7 +38,15 @@ public class InvoiceController {
 
     @Autowired
     InvoiceService invoiceService;
-
+    private static String isUserAuthenticated() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
+        }
+        var jwt = (CustomJwt) SecurityContextHolder.getContext().getAuthentication();
+        String username = jwt.getUserName(); // Extract the username
+        return username;
+    }
     @GetMapping()
     @CrossOrigin
     @Operation(
@@ -56,10 +66,7 @@ public class InvoiceController {
             @RequestParam(value = "state", required = false) String state
             ) {
         System.out.print(" ");
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
-        }
+        isUserAuthenticated();
 //        var jwt = (CustomJwt) SecurityContextHolder.getContext().getAuthentication();
 //        String username = jwt.getUserName(); // Extract the username
 
@@ -73,11 +80,19 @@ public class InvoiceController {
         }
     }
 
-//    @GetMapping("latest")
-//    @CrossOrigin
-//    public InvoiceDto getLatest() {
-//        return invoiceService.getLatest();
-//    }
+    @GetMapping("template")
+    @CrossOrigin
+//    public List<InvoiceDto>  getTemplate(@PathVariable("org") String org) {
+//    public InvoiceDto  getTemplate(@PathVariable("org") String org) {
+    public TemplateResponseDto  getTemplate(@PathVariable("org") String org) {
+        String username = isUserAuthenticated();
+        TemplateResponseDto templateResponseDto = invoiceService.getTemplate(org, username);
+//        InvoiceDto[] arr = {dto};
+//        TemplateResponseDto templateResponseDto = new TemplateResponseDto();
+//        templateResponseDto.setInvoiceDto(dto);
+//        return Arrays.stream(arr).toList();
+        return templateResponseDto;
+    }
 
     @PostMapping(consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
     public void save(@RequestBody InvoiceRequestDto requestModel) {

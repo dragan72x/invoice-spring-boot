@@ -13,6 +13,6 @@ import java.math.BigDecimal;
 @Getter
 public class InvoiceItemDTO {
     private String description;
-    private BigDecimal quantity;
-    private BigDecimal rate;
+    private Long quantity;
+    private Long rate;
 }

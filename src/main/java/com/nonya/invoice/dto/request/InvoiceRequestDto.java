@@ -1,6 +1,7 @@
-package com.nonya.invoice.dto;
+package com.nonya.invoice.dto.request;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.nonya.invoice.dto.InvoiceItemDTO;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

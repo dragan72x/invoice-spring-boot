@@ -8,9 +8,12 @@ import com.nonya.invoice.dao.repository.InvoiceItemRepository;
 import com.nonya.invoice.dao.repository.InvoiceRepository;
 import com.nonya.invoice.dao.repository.IssuerRepository;
 import com.nonya.invoice.dao.repository.OrganizationRepository;
+import com.nonya.invoice.dto.CustomerDto;
 import com.nonya.invoice.dto.InvoiceDto;
 import com.nonya.invoice.dto.InvoiceItemDTO;
-import com.nonya.invoice.dto.InvoiceRequestDto;
+import com.nonya.invoice.dto.WorkingHoursDTO;
+import com.nonya.invoice.dto.request.InvoiceRequestDto;
+import com.nonya.invoice.dto.response.TemplateResponseDto;
 import com.nonya.invoice.mapper.InvoiceItemMapper;
 import com.nonya.invoice.mapper.InvoiceMapper;
 import jakarta.transaction.Transactional;
@@ -19,7 +22,10 @@ import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -41,6 +47,15 @@ public class InvoiceService {
 
     @Autowired
     OrganizationRepository organizationRepository;
+
+    @Autowired
+    CustomerService customerService;
+
+    @Autowired
+    IssuerService issuerService;
+
+    @Autowired
+    WorkingHoursService workingHoursService;
 
     public List<InvoiceDto> getAll() {
         ArrayList<Invoice> invoices = (ArrayList<Invoice>) invoiceRepository.findAll();
@@ -91,5 +106,44 @@ public class InvoiceService {
             e.setInvoice(ent.getId());
             invoiceItemRepository.save(e);
         }
+    }
+
+    public TemplateResponseDto getTemplate(String orgName, String username) {
+        Optional<Organization> opOrg = organizationRepository.findByName(orgName);
+        Organization org = null;
+        if (opOrg.isPresent()) {
+            org = opOrg.get();
+        }
+        Invoice invoice = invoiceRepository.findTopByOrgOrderByNbrDesc(org.getId());
+        InvoiceMapper mapper = Mappers.getMapper(InvoiceMapper.class);
+        TemplateResponseDto templateResponseDto = new TemplateResponseDto();
+        InvoiceDto invoiceDto = mapper.toDto(invoice);
+        invoiceDto.setNbr(invoiceDto.getNbr() + 1);
+        templateResponseDto.setInvoice(invoiceDto);
+
+        CustomerDto customerDto = customerService.getCurrent(orgName, username);
+        templateResponseDto.setCustomerDto(customerDto);
+        var contractDto = customerService.getContract(customerDto.getId());
+        templateResponseDto.setContractDto(contractDto);
+        var issuerDto =  issuerService.get(invoice.getIssuer());
+        templateResponseDto.setIssuerDto(issuerDto);
+
+        Date date = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("MMMM");
+        String formattedDateMonth = formatter.format(date);
+//        System.out.println(formattedDateMonth);
+
+        WorkingHoursDTO workingHoursDto = workingHoursService.getByMonth(formattedDateMonth);
+        InvoiceItemDTO invoiceItemDTO = new InvoiceItemDTO();
+        invoiceItemDTO.setQuantity(workingHoursDto.getWorkingHours());
+        invoiceItemDTO.setRate(contractDto.getRate());
+//        TODO: add an new DB table with descriptions
+        invoiceItemDTO.setDescription("IT-Konsult");
+//        invoiceItemDTO.setDescription(contractDto.);
+        List<InvoiceItemDTO> invoiceItems = new ArrayList<>();
+        invoiceItems.add(invoiceItemDTO);
+        templateResponseDto.setInvoiceItems(invoiceItems);
+
+        return templateResponseDto;
     }
 }

@@ -1,9 +1,9 @@
 package com.nonya.invoice.controller;
 
 import com.nonya.invoice.dto.UserSettingsDto;
-import com.nonya.invoice.dto.UserSettingsRequestDto;
-import com.nonya.invoice.dto.UserSettingsRequestDtoOne;
-import com.nonya.invoice.dto.UserSettingsResponseDto;
+import com.nonya.invoice.dto.request.UserSettingsRequestDto;
+import com.nonya.invoice.dto.request.UserSettingsRequestDtoOne;
+import com.nonya.invoice.dto.request.UserSettingsResponseDto;
 import com.nonya.invoice.jwt.CustomJwt;
 import com.nonya.invoice.service.UserSettingsService;
 import lombok.extern.slf4j.Slf4j;
