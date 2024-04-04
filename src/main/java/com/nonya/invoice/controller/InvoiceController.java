@@ -11,10 +11,12 @@ import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -95,10 +97,14 @@ public class InvoiceController {
     }
 
     @PostMapping(consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
-    public void save(@RequestBody InvoiceRequestDto requestModel) {
+    public ResponseEntity<?> save(@Valid @RequestBody InvoiceRequestDto requestModel) {
         System.out.print(" ");
         System.out.print(requestModel);
+        if (!requestModel.isValid()) {
+            return ResponseEntity.badRequest().body("Invalid invoice calculation.");
+        }
         invoiceService.saveInvoice(requestModel);
+        return ResponseEntity.ok().build();
     }
 
 //    @PostMapping(value="save2", consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})

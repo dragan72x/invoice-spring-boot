@@ -137,9 +137,10 @@ public class InvoiceService {
         InvoiceItemDTO invoiceItemDTO = new InvoiceItemDTO();
         invoiceItemDTO.setQuantity(workingHoursDto.getWorkingHours());
         invoiceItemDTO.setRate(contractDto.getRate());
+        Double sum = (double) (contractDto.getRate() * workingHoursDto.getWorkingHours());
+        invoiceItemDTO.setSum(sum);
 //        TODO: add an new DB table with descriptions
         invoiceItemDTO.setDescription("IT-Konsult");
-//        invoiceItemDTO.setDescription(contractDto.);
         List<InvoiceItemDTO> invoiceItems = new ArrayList<>();
         invoiceItems.add(invoiceItemDTO);
         templateResponseDto.setInvoiceItems(invoiceItems);
