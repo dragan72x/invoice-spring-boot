@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -96,12 +97,18 @@ public class InvoiceController {
         return templateResponseDto;
     }
 
+
+    @PreAuthorize("hasRole('USER') and hasAuthority('GROUP_' + #orgId)")
     @PostMapping(consumes = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
     public ResponseEntity<?> save(@Valid @RequestBody InvoiceRequestDto requestModel) {
         System.out.print(" ");
         System.out.print(requestModel);
         if (!requestModel.isValid()) {
             return ResponseEntity.badRequest().body("Invalid invoice calculation.");
+        }
+        // Ensuring values are not null before processing
+        if (requestModel.getSubtotal() == null || requestModel.getTotal() == null || requestModel.getVat() == null) {
+            return ResponseEntity.badRequest().body("Subtotal, total, or VAT cannot be null.");
         }
         invoiceService.saveInvoice(requestModel);
         return ResponseEntity.ok().build();

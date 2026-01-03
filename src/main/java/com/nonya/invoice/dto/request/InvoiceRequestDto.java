@@ -52,15 +52,15 @@ public class InvoiceRequestDto {
     @JsonProperty("vat")
     // Validate that subtotal, VAT, and total are coherent
     @DecimalMin(value = "0.0", inclusive = false, message = "VAT must be positive")
-    private BigDecimal vat;
+    private BigDecimal vat = BigDecimal.ZERO;;
 
     @JsonProperty("subtotal")
     @DecimalMin(value = "0.0", inclusive = false, message = "Subtotal must be positive")
-    private BigDecimal subtotal;
+    private BigDecimal subtotal = BigDecimal.ZERO;;
 
     @JsonProperty("total")
     @DecimalMin(value = "0.0", inclusive = false, message = "Total must be positive")
-    private BigDecimal total;
+    private BigDecimal total = BigDecimal.ZERO;;
 //    "vat":31200
 //            "subtotal":124800
 //            "total":156000
